@@ -1,8 +1,8 @@
 'use strict';
-const VERSION = 'v0.331', BUILD = 'f7208faae31628c0a0dcfc66a1c5b1747aa8c850b217a5aa193912329f3e4197';
+const VERSION = 'v0.332', BUILD = 'cc44b0fbf91fb7c527044aa947f3a8bc5ae52e35adcbb5c5b34a7fb948cb9e9b';
 const PREFIX = 'kundao-shell-';
 const SCOPE = self.registration.scope;
-const MEDIA_BUILD = '596fa43daf3d90280fe3445ebe34c13af7edfb525520aa1beb4be20efdf4e98f';
+const MEDIA_BUILD = 'ad13ed85d0ec15a0f85f783bd14da65c89468833f6785f463005384a6a6508e5';
 const CACHE = PREFIX + encodeURIComponent(SCOPE) + '-' + BUILD.slice(0, 16) + '-' + MEDIA_BUILD.slice(0, 16);
 const SHELL = SCOPE + 'offline.html';
 const FONTS = ['assets/fonts/kd-hei.woff2', 'assets/fonts/kd-song.woff2', 'assets/fonts/kd-kai.woff2', 'assets/fonts/kd-latin.woff2'].map(f => SCOPE + f);

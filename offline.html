@@ -448,7 +448,7 @@ body .layer .fu button.open325.open325-hue:not(:disabled){filter:hue-rotate(204d
     <p class="small" id="assetLine" style="display:none"></p>
     <div id="saveInfo" class="small"></div>
     <div class="row" id="contRow" style="display:none"><button id="btnContinue"></button></div><p class="small" id="contNote" style="display:none"></p>
-    <div class="row"><button id="btnStart">選道途開局</button><button class="alt" id="btnAcct">名冊</button><button class="alt" id="btnDao">道行天賦</button><button class="alt" id="btnTemple">廟埕</button><button class="alt" id="btnCodex" style="display:none">圖鑑</button><button class="alt" id="btnMerit" style="display:none">功德榜</button><button class="alt" id="btnPact">山海的祝福</button><button class="alt" id="btnStory">序章</button><button class="alt" id="btnEpi" style="display:none">終章</button><button class="alt" id="btnWall" style="display:none">桌布</button><button class="alt" id="btnHow">怎麼玩</button><button class="alt" id="btnSave">存檔</button><button class="alt" id="btnSfx">音效：開</button><button class="alt" id="btnZoom" style="display:none">鏡頭：中</button><button class="alt" id="btnHand" style="display:none">方向搖桿在左</button><button class="alt" id="btnDev" style="display:none">開發日誌</button><button class="alt" id="btnAmode" style="display:none">試煉版：關</button></div>
+    <div class="row"><button id="btnStart">選道途開局</button><button class="alt" id="btnAcct">名冊</button><button class="alt" id="btnDao">道行天賦</button><button class="alt" id="btnTemple">廟埕</button><button class="alt" id="btnCodex" style="display:none">圖鑑</button><button class="alt" id="btnMerit" style="display:none">功德榜</button><button class="alt" id="btnPact">山海的祝福</button><button class="alt" id="btnStory">序章</button><button class="alt" id="btnEpi" style="display:none">終章</button><button class="alt" id="btnWall" style="display:none">桌布</button><button class="alt" id="btnHow">怎麼玩</button><button class="alt" id="btnSave">存檔</button><button class="alt" id="btnSfx">音效：開</button><button class="alt" id="btnZoom" style="display:none">鏡頭：中</button><button class="alt" id="btnHuazhi" style="display:none">畫質：中</button><button class="alt" id="btnHand" style="display:none">方向搖桿在左</button><button class="alt" id="btnDev" style="display:none">開發日誌</button><button class="alt" id="btnAmode" style="display:none">試煉版：關</button></div>
   </div></div>
   <div class="layer" id="login"><div class="fu center"><h1>鯤島爭仙：香火伏妖傳</h1><p class="sub">報上名號，開始修行</p><div class="row" style="justify-content:center"><input id="loginName" maxlength="12" placeholder="名號（12 字內）" style="flex:1;max-width:260px;font:inherit;padding:10px 12px;border:2px solid var(--paper-line);border-radius:8px;background:#FFF3C8;color:#5A2A20;text-align:center"></div><div class="row" style="justify-content:center"><button id="btnLoginNew">新名號</button><button class="alt" id="btnLoginEnter">以此名號進入</button></div><p class="small" id="loginMsg"></p><div id="loginList"></div></div></div>
   <div class="layer" id="temple"><div class="fu"><h2>廟埕</h2><p class="small" id="templeInfo"></p><div id="templeOpts"></div><div class="row"><button class="alt" id="btnTempleBack">回標題</button></div></div></div>
@@ -459,7 +459,7 @@ body .layer .fu button.open325.open325-hue:not(:disabled){filter:hue-rotate(204d
   <div class="layer" id="devlog"><div class="fu"><h2>開發日誌</h2><p class="small" id="devVer"></p>
     <div class="row"><button class="alt" id="btnDevBack">回標題</button></div></div></div>
   <div class="layer" id="how"><div class="fu"><h2>怎麼玩</h2>
-    <p>目標：每一關撐到第 8 分鐘，首領登場，打倒就過關；拖到第 10 分鐘，牛頭馬面會來勾魂。七個鯤身一關接一關。</p>
+    <p>目標：每一關撐到第 8 分鐘，首領登場，打倒就過關；拖到第 10 分鐘，牛頭馬面會來勾魂。一世打滿七關，鏡界之後接鶯歌。</p>
     <p>操作：電腦 W A S D 移動、空白鍵放技能、Q 用庇佑、E 降駕、Esc 暫停；手機一側是搖桿，另一側是降駕、技能與庇佑。法器自動攻擊，你只管走位。</p>
     <p>升級：撿元寶升級，三支籤挑一支。不滿意可以「祈天」重抽，開局三次、每過一關補一次、放棄選籤也補；不想再看到的可以「封籤」，每關一次。法寶進階要先過器考再擲筊。</p>
     <p>相剋：法器與妖怪都有五行與陰陽。相剋傷害提高、被剋降低，打中時會跳「剋」或「弱」。</p>
@@ -913,7 +913,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330'];   
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331'];   
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -936,7 +936,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.331';
+const GAME_VERSION='v0.332';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -965,7 +965,7 @@ function normalizeSave(raw,strict){const P=[];
  for(const k of ['ledger','cur','daoxing'])if(raw[k]===undefined)P.push(k+'（缺）');
  const s=defaultSave();s.rev=sInt(raw.rev);
 
- {const t=O(raw.settings,'settings');s.settings={amode:!IS_PROD&&t.amode===true,hand:t.hand==='left'?'left':'right'};if(t.inherit===false||t.inherit===true)s.settings.inherit=t.inherit;if(sId(t.stage)&&STAGES[t.stage])s.settings.stage=t.stage;if(t.hudOpen===true||t.hudOpen===false)s.settings.hudOpen=t.hudOpen;if(t.titleOpen===true||t.titleOpen===false)s.settings.titleOpen=t.titleOpen;if(t.sfx===true||t.sfx===false)s.settings.sfx=t.sfx;if(t.zoom197===0||t.zoom197===1||t.zoom197===2)s.settings.zoom197=t.zoom197;   if(t.tutOff===true)s.settings.tutOff=true;   if(t.heroGender!==undefined){const hg=O(t.heroGender,'settings.heroGender');s.settings.heroGender={};for(const k of Object.keys(hg))if(ID_RE.test(k)&&(hg[k]==='m'||hg[k]==='f'))s.settings.heroGender[k]=hg[k];}}
+ {const t=O(raw.settings,'settings');s.settings={amode:!IS_PROD&&t.amode===true,hand:t.hand==='left'?'left':'right'};if(t.inherit===false||t.inherit===true)s.settings.inherit=t.inherit;if(sId(t.stage)&&STAGES[t.stage])s.settings.stage=t.stage;if(t.hudOpen===true||t.hudOpen===false)s.settings.hudOpen=t.hudOpen;if(t.titleOpen===true||t.titleOpen===false)s.settings.titleOpen=t.titleOpen;if(t.sfx===true||t.sfx===false)s.settings.sfx=t.sfx;if(t.zoom197===0||t.zoom197===1||t.zoom197===2)s.settings.zoom197=t.zoom197;if(t.hz332===0||t.hz332===1||t.hz332===2)s.settings.hz332=t.hz332;      if(t.tutOff===true)s.settings.tutOff=true;   if(t.heroGender!==undefined){const hg=O(t.heroGender,'settings.heroGender');s.settings.heroGender={};for(const k of Object.keys(hg))if(ID_RE.test(k)&&(hg[k]==='m'||hg[k]==='f'))s.settings.heroGender[k]=hg[k];}}
 
  {const L=O(raw.ledger,'ledger');for(const k of ['runs','deaths','wins','kills','captures'])s.ledger[k]=N(L[k],'ledger.'+k);
   for(const k of ['lives','fullRoutes'])if(L[k]!==undefined)s.ledger[k]=N(L[k],'ledger.'+k);}
@@ -5905,7 +5905,7 @@ var FOLD={on:false,real:false,skinned:false,id:null,open:true,tab:'xiuxing',rods
 var FOLD_ROD_H=54,FOLD_GAP=8,FOLD_BOTTOM=14,FOLD_TOP=20,FOLD_TITLE_TOP=40;
 var FOLD_PLAQUE_B=ART_V185?28:18;
 var FOLD_PAD_WIDE=[8,12];
-var FOLD_TITLE_TABS=[['xiuxing','修行',['btnAcct','btnDao','btnTemple','btnPact']],['jilu','紀錄',['btnCodex','btnMerit','btnWall','btnStory','btnEpi']],['sheding','設定',['btnHow','btnSave','btnSfx','btnZoom','btnHand','btnDev','btnAmode']]];   
+var FOLD_TITLE_TABS=[['xiuxing','修行',['btnAcct','btnDao','btnTemple','btnPact']],['jilu','紀錄',['btnCodex','btnMerit','btnWall','btnStory','btnEpi']],['sheding','設定',['btnHow','btnSave','btnSfx','btnZoom','btnHuazhi','btnHand','btnDev','btnAmode']]];   
 var FOLD_BATTLE=['levelup','cups','settle','chest','pause'];
 var FOLD_NOFOLD=['login'];
 var FOLD_BG=['pick','acct','dao','temple','amulet','amhelp','codex','merit','story','wall','how','savebox','devlog','pact'];
@@ -8069,7 +8069,7 @@ function hud193Lines(g){const p=g.p,a=[],b=[],cp=g.capture||{};if(altarAvailable
 var TXT193=[[()=>DAO_NODES.find(n=>n.id==='dianming'),'desc','開局可承襲上一世的命宮（通關 2 點、身故 3 點）'],
  [()=>CLASS_CARD,'fu','符籙擲出即爆；每第五張結壇，壇內的妖更怕打'],[()=>CLASS_CARD,'jian','飛劍追敵穿透；殺得多了，罡氣鎮住大妖'],[()=>CLASS_CARD,'oushi','兩尊戲偶代你出手；偶倒了，那一套法寶歇 8 秒']];
 
-var HOW193=[['目標',['撐到第 8 分鐘，打倒首領就過關','拖到第 10 分鐘，牛頭馬面來勾魂','七個鯤身，一關接一關']],
+var HOW193=[['目標',['撐到第 8 分鐘，打倒首領就過關','拖到第 10 分鐘，牛頭馬面來勾魂','一世打滿七個鯤身，過了鏡界接回鶯歌']],
  ['操作',['手機：一側搖桿走位，另一側降駕、技能、庇佑','電腦：W A S D 移動，空白鍵技能，Q 庇佑，E 降駕','法器自己出手，你只管走位']],
  ['升級',['撿元寶升級，三支籤挑一支','祈天：重抽。開局三次，過關與放棄各補一次','封籤：這一世不再出現，每關一次','法寶進階：先過器考，再擲筊','注法：升級時把功法注進法寶，一件兩格']],
  ['相剋',['五行與陰陽相剋：打得更痛；被剋就弱','打中時會跳「剋」或「弱」']],
@@ -13808,7 +13808,8 @@ function dx300Open(){try{dx213Sync();}catch(e){}const box=$('daoNodes');box.inne
    if(st==='lock'){
     const unlock=dx213NeedName(c);
     html=html.replace(/<span class="tag">解鎖：[^<]*<\/span>/,'');
-    html=html.replace('</b>','</b><small>'+(unlock==='？'?'尚未解鎖':'功德榜「'+unlock+'」解鎖')+'</small>');
+    const adv=(typeof dxadv330Lock==='function')?dxadv330Lock(c):null;
+    html=html.replace('</b>','</b><small>'+(adv||(unlock==='？'?'尚未解鎖':'功德榜「'+unlock+'」解鎖'))+'</small>');
    }
    button.innerHTML=html;button.disabled=busy||(st!=='on'&&st!=='ok');
    button.ariaPressed=String(st==='on');
@@ -18691,6 +18692,19 @@ function pause329Fit(){if(typeof document==='undefined'||!document.getElementByI
 (function(){if(typeof openPause!=='function')return;const prev=openPause;openPause=function(g,why){const r=prev.apply(this,arguments);try{pause329Fit();}catch(e){}return r;};})();
 
 
+var DXADV330=true;
+var dxadv330Own=null;
+function dxadv330On(){return !!(DXADV330&&typeof v300==='function'&&v300()&&typeof DX300_ADV!=='undefined');}
+(function(){if(typeof dx213Avail!=='function')return;const prev=dx213Avail;dxadv330Own=prev;
+ dx213Avail=function(id){const ok=prev.apply(this,arguments);if(!ok||!dxadv330On())return ok;const base=DX300_ADV[id];return base?!!prev.call(this,base):ok;};})();
+
+function dxadv330Lock(c){if(!dxadv330On()||!c||!DX300_ADV[c.id]||typeof dxadv330Own!=='function')return null;
+ const base=dx213Card(DX300_ADV[c.id]);if(!base||dxadv330Own(base.id))return null;
+ const bn=dx213Name(base),n1=dx213NeedName(c),n2=dx213NeedName(base),nm=n=>(n&&n!=='？')?('功德榜「'+n+'」'):'';
+ if(!dxadv330Own(c.id))return (nm(n1)||'尚未解鎖')+'，並先解鎖「'+bn+'」';
+ return '先解鎖「'+bn+'」'+(nm(n2)?('：'+nm(n2)):'');}
+
+
 var GOD330=true;
 function god330Cd(g){try{if(!g)return 0;if(g.cls==='jitong')return Math.max(0,+g.qijiCd||0);return Math.max(0,(g.god&&+g.god.cd)||0);}catch(e){return 0;}}
 function god330CssText(){return '#tGod.cd330{filter:none;opacity:1;background-color:transparent;background-position:center;background-size:contain;background-repeat:no-repeat}#tGod.cd330::before{opacity:1}'+   
@@ -18956,6 +18970,270 @@ function xuan331Sync(){try{if(typeof document==='undefined'||!document.getElemen
   if(!st){st=document.createElement('style');st.id='xuan331';document.head.appendChild(st);}if(st.textContent!==t)st.textContent=t;return true;}catch(e){return false;}}
 (function(){if(typeof show!=='function')return;const prev=show;show=function(){try{xuan331Sync();}catch(e){}return prev.apply(this,arguments);};})();
 xuan331Sync();
+
+
+var HZ332=true;
+var HZ332_STEPS=[1,2,3];
+var HZ332_NAMES=['低','中','高'];
+var HZ332_DEF=1;
+const HZ332R={get:null,v:1,how:''};
+function hz332Real(){try{if(HZ332R.get){const v=+HZ332R.get.call(window);if(v>0)return v;}}catch(e){}return HZ332R.v>0?HZ332R.v:1;}
+function hz332Idx(){const v=(typeof SAVE!=='undefined'&&SAVE&&SAVE.settings)?SAVE.settings.hz332:undefined;return (v===0||v===1||v===2)?v:HZ332_DEF;}
+function hz332Cap(){if(!HZ332)return Infinity;const k=HZ332_STEPS[hz332Idx()];return k>0?k:2;}
+function hz332Dpr(){return Math.min(hz332Real(),hz332Cap());}
+
+(function(){
+ if(typeof window==='undefined'||!window)return;
+ let d=null;try{d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio');let p=d?null:Object.getPrototypeOf(window);while(!d&&p){d=Object.getOwnPropertyDescriptor(p,'devicePixelRatio');p=Object.getPrototypeOf(p);}}catch(e){}
+ if(d&&typeof d.get==='function')HZ332R.get=d.get;else{const v=+window.devicePixelRatio;HZ332R.v=v>0?v:1;}
+ try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,enumerable:true,get:function(){return hz332Dpr();},set:function(v){v=+v;if(v>0){HZ332R.get=null;HZ332R.v=v;}}});HZ332R.how='get';}catch(e){}
+ let now=NaN;try{now=+window.devicePixelRatio;}catch(e){}
+ if(HZ332R.how!=='get'||Math.abs(now-hz332Dpr())>1e-6){HZ332R.how='';try{window.devicePixelRatio=hz332Dpr();if(Math.abs(+window.devicePixelRatio-hz332Dpr())<1e-6)HZ332R.how='set';}catch(e){}}
+})();
+
+(function(){if(typeof img2xSet!=='function')return;const prev=img2xSet;img2xSet=function(a){const r=prev.apply(this,arguments);if(!HZ332||!r)return r;const k=hz332Dpr();
+ if(k<1.5)return null;if(k<=2){const s=String(r).split(', ').filter(x=>!/ 3x$/.test(x)).join(', ');return s||null;}return r;};})();
+
+function hz332Apply(){
+ if(HZ332R.how==='set'){try{window.devicePixelRatio=hz332Dpr();}catch(e){}}
+ try{for(const k of Object.keys(PRINT2X_CACHE))delete PRINT2X_CACHE[k];}catch(e){}
+ let sent=false;try{if(typeof window!=='undefined'&&typeof window.dispatchEvent==='function'&&typeof Event==='function'){window.dispatchEvent(new Event('resize'));sent=true;}}catch(e){}
+ if(!sent){try{resize();}catch(e){}}
+ try{if(typeof hiDpi==='function'&&hiDpi())img2xWatch();}catch(e){}
+ try{if(typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('img').forEach(im=>{try{img2xFix(im);}catch(e){}});}catch(e){}
+}
+
+function hz332Label(){return '畫質：'+HZ332_NAMES[hz332Idx()];}
+function hz332Btn(){if(typeof document==='undefined')return;const b=document.getElementById('btnHuazhi');if(!b||!b.style)return;b.textContent=hz332Label();b.style.display=(HZ332&&hz332Real()>=1.5)?'':'none';}
+function hz332Cycle(){if(!SAVE.settings)SAVE.settings={};SAVE.settings.hz332=(hz332Idx()+1)%HZ332_STEPS.length;try{store();}catch(e){}hz332Apply();hz332Btn();
+ const k=Math.round(Math.min(hz332Real(),HZ332_STEPS[hz332Idx()],(typeof DPR_MAX==='number'&&DPR_MAX>0)?DPR_MAX:3)*10)/10;try{toast(hz332Label()+'（'+k+' 倍）',2);}catch(e){}}
+try{const b=document.getElementById('btnHuazhi');if(b)b.onclick=hz332Cycle;}catch(e){}
+(function(){if(typeof refreshTitle!=='function')return;const prev=refreshTitle;refreshTitle=function(){const r=prev.apply(this,arguments);try{hz332Btn();}catch(e){}return r;};})();
+
+try{if(typeof resize==='function'&&typeof cv!=='undefined'&&cv)resize();}catch(e){}
+try{hz332Btn();}catch(e){}
+
+
+var QG332_FIX=true,JJW332=true,QG332=true;
+var JJW332_T=10,JJW332_TRY=8;
+var QG332_TRY=32,QG332_MIN=160,QG332_PACE=[0.8,1.12];
+function jj332Own(g){try{const S=stageDef(g);return !!(S&&S.event==='jiajiang');}catch(e){return false;}}
+
+(function(){if(typeof qg207Enter!=='function')return;const prev=qg207Enter;qg207Enter=function(g,tr){const r=prev.apply(this,arguments);try{if(QG332_FIX&&g)g.qg207=jj332Own(g)?1:2;}catch(e){}return r;};})();
+
+
+function jjw332On(){return !!(JJW332&&typeof v300==='function'&&v300());}
+function jjw332Spot(g){const p=g.p,B=(typeof QG207_BACK!=='undefined')?QG207_BACK:[420,900];let x=p.x,y=p.y;
+ for(let k=0;k<JJW332_TRY;k++){const a=R(0,Math.PI*2),d=R(B[0],B[1]);x=p.x+Math.cos(a)*d;y=p.y+Math.sin(a)*d;if(!hitsTree(g,x,y,16))break;}
+ return [x,y];}
+function jjw332Move(g){const L=g.jiajiangs,p=g.p;if(!L||!L.length)return 0;let n=0;
+ for(const J of L){if(Math.abs(J.x-p.x)<1200&&Math.abs(J.y-p.y)<1200)g.fx.push({kind:'pop',x:J.x,y:J.y-24,r:30,c:'#2B2B33',t:0.3});
+  const q=jjw332Spot(g);J.x=q[0];J.y=q[1];J.a=R(0,Math.PI*2);J.turn=R(1,3);n++;
+  g.fx.push({kind:'pop',x:J.x,y:J.y-24,r:30,c:'#2B2B33',t:0.3});}
+ g.jjw332N=(g.jjw332N||0)+1;return n;}
+function jjw332Tick(g,dt){if(!jjw332On()||!g||!g.p||g.over)return;const m=g.jjM207;
+ if((typeof jj332In==='function'&&jj332In(g))||!(m==='patrol'||m==='live')||!g.jiajiangs||!g.jiajiangs.length){g.jjw332T=0;return;}
+ g.jjw332T=(g.jjw332T||0)+dt;if(g.jjw332T>=JJW332_T){g.jjw332T=0;jjw332Move(g);}}
+(function(){if(typeof updateExtCore!=='function')return;const prev=updateExtCore;updateExtCore=function(g,dt){const r=prev.apply(this,arguments);try{jjw332Tick(g,dt);}catch(e){}return r;};})();
+
+
+function qg332On(tr){return !!(QG332&&typeof v300==='function'&&v300()&&tr&&tr.kind==='搶孤'&&tr.qj);}
+function qg332R(g,T){return Math.max(QG332_MIN,Math.hypot(g.p.x-T.x,g.p.y-T.y));}
+function qg332Spot(g,tr,T,used){const p=g.p,Rr=tr.Rc||tr.R,lim=Math.max(60,Rr-((typeof QG207_RIM==='number')?QG207_RIM:46)),rr=qg332R(g,T);
+ const SAFE=(typeof QJ323_SAFE==='number')?QJ323_SAFE:200,GAP=(typeof QJ323_GAP==='number')?QJ323_GAP:70;let best=null,bs=-1;
+ for(let k=0;k<QG332_TRY;k++){const a=R(0,Math.PI*2),x=T.x+Math.cos(a)*rr,y=T.y+Math.sin(a)*rr;
+  if(Math.hypot(x-tr.ox,y-tr.oy)>lim)continue;
+  const dp=Math.hypot(x-p.x,y-p.y);let gp=1e9;for(const u of used)gp=Math.min(gp,Math.hypot(x-u[0],y-u[1]));
+  if(dp>=SAFE&&gp>=GAP)return [x,y];
+  const sc=Math.min(1,dp/SAFE)+Math.min(1,gp/GAP);if(sc>bs){bs=sc;best=[x,y];}}
+ if(best)return best;
+
+ const a=Math.atan2(tr.oy-T.y,tr.ox-T.x);let x=T.x+Math.cos(a)*rr,y=T.y+Math.sin(a)*rr;const d=Math.hypot(x-tr.ox,y-tr.oy);if(d>lim){x=tr.ox+(x-tr.ox)/d*lim;y=tr.oy+(y-tr.oy)/d*lim;}
+ return [x,y];}
+(function(){if(typeof qj323Spot!=='function')return;const prev=qj323Spot;qj323Spot=function(g,tr,T,used){if(!qg332On(tr))return prev.apply(this,arguments);return qg332Spot(g,tr,T,used);};})();
+
+function qg332Pace(g,tr){const L=g.jiajiangs;if(!L||!L.length)return;const n=L.length;
+ for(const J of L)J.qjPace=R(QG332_PACE[0],QG332_PACE[1]);
+ const idx=L.map((J,i)=>i).sort((a,b)=>L[b].qjPace-L[a].qjPace);
+ const W=(typeof BG_QJ_WAIT!=='undefined')?BG_QJ_WAIT:[0.6,1.4],JIT=(typeof BG_QJ_JIT==='number')?BG_QJ_JIT:0.25;
+ idx.forEach((ji,rank)=>{const J=L[ji];J.qjLag=n>1?rank/(n-1):0;J.qjWait=W[0]+(W[1]-W[0])*J.qjLag+R(0,JIT);});
+ tr.qg332N=(tr.qg332N||0)+1;}
+(function(){if(typeof qj323Move!=='function')return;const prev=qj323Move;qj323Move=function(g,tr){const r=prev.apply(this,arguments);try{if(r&&qg332On(tr))qg332Pace(g,tr);}catch(e){}return r;};})();
+
+(function(){if(typeof bgQjSetup!=='function')return;const prev=bgQjSetup;bgQjSetup=function(g,tr){const r=prev.apply(this,arguments);
+  try{if(qg332On(tr)&&typeof qj323Move==='function'&&g.trial===tr){const n=qj323Move(g,tr);if(n)tr.qg332In=1;}}catch(e){}return r;};})();
+var V332_JIAJIANG_READY=true;
+
+
+var JJ332=true;
+
+var JJ332_P=['iframe','rootT','grabT','slowT','reverseT','markT','confuse','iceSlow','plague','slow','numb207T','blind207T','blind207A','jjFlT207','dashT'];
+
+var JJ332_G=['fogT','cdPenT','reverseBuff','lightT','lanternBuff','lanternT','veinBuff','veinTick','veinIn','qiji','qijiEnd','exhaust','jieHaste','v3gy','chilingT','chilingV','bsHeal','zmT','mistA','tudiBless','grabBy','grabDot','heal209T','coldT','qxBlindT'];
+
+var JJ332_OBJ=[['bless','spdT',0],['bless','dmgT',0],['god','active',0],['formations','hufa',0]];
+var JJ332_NULL=['buf','zy301','sm331','miao330'];
+
+var JJ332_ARR=['pickups','zones','projs','shrines','lobs','pools','npcs','corpses','jiajiangs'];
+var JJ332_VAL={vein:null,deliver:null,countdown:0,tianzai:null,rushNext:0,zhen:null,zhenGuards:null,zhenShow:null,lock:null,itemT:1e9,veinT:1e9,evT:-1e9,paperT:-1e9,darkR:0};
+var JJ332_KEEP=['darkR'];
+var JJ332_S0={};
+function jj332On(){return !!(JJ332&&typeof v300==='function'&&v300());}
+function jj332Tr(tr){return !!(jj332On()&&tr&&tr.v2&&!tr.qk&&(typeof jieSpaceTr!=='function'||jieSpaceTr(tr)));}
+function jj332In(g){return !!(g&&g.jj332);}
+function jj332Want(g){return !!(g&&g.trial&&jj332Tr(g.trial)&&g.jj332&&g.jj332.stage===g.stage);}
+
+
+function jj332Enter(g){if(!g||!g.p||g.jj332)return g&&g.jj332;const p=g.p;
+ const S={stage:g.stage,t0:g.t,x:p.x,y:p.y,arr:{},val:{},P:{},G:{},obj:[],nul:{}};
+ for(const k of JJ332_ARR){S.arr[k]=g[k];g[k]=[];}
+ for(const k in JJ332_VAL){S.val[k]=g[k];if(JJ332_KEEP.indexOf(k)<0)g[k]=JJ332_VAL[k];}
+ for(const k of JJ332_P){S.P[k]=p[k];if(p[k]!==undefined)p[k]=0;}
+ for(const k of JJ332_G){S.G[k]=g[k];if(g[k]!==undefined)g[k]=0;}
+ for(const o of JJ332_OBJ){const O=g[o[0]];S.obj.push(O?O[o[1]]:undefined);if(O&&O[o[1]]!==undefined)O[o[1]]=o[2];}
+ for(const k of JJ332_NULL){S.nul[k]=g[k];g[k]=(k==='buf')?{}:null;}
+ S.rew=g.rewindBuf;g.rewindBuf=[];
+ g.jj332=S;g.jj332N=(g.jj332N||0)+1;try{recalc(g);}catch(e){}
+ return S;}
+
+
+function jj332Leave(g){const S=g&&g.jj332;if(!S)return false;g.jj332=null;const p=g.p;
+ if(S.stage!==g.stage||g.t<S.t0){g.jj332Shift=null;return false;}
+ const left=(g.pickups||[]).filter(k=>k&&k.kind==='xp'&&k.t>0);
+ for(const k of JJ332_ARR)g[k]=S.arr[k];
+ for(const k in JJ332_VAL)g[k]=S.val[k];
+ for(const k of JJ332_P)p[k]=S.P[k];
+ for(const k of JJ332_G)g[k]=S.G[k];
+ JJ332_OBJ.forEach((o,i)=>{const O=g[o[0]];if(O&&S.obj[i]!==undefined)O[o[1]]=S.obj[i];});
+ for(const k of JJ332_NULL)g[k]=S.nul[k];
+ g.rewindBuf=[];
+ const dx=S.x-p.x,dy=S.y-p.y;p.x=S.x;p.y=S.y;p.dvx=0;p.dvy=0;
+ if(left.length){if(!Array.isArray(g.pickups))g.pickups=[];left.forEach((k,i)=>{const a=i*2.39996;k.x=p.x+Math.cos(a)*30;k.y=p.y+Math.sin(a)*30;k.pull=true;k.t=Math.max(k.t,8);g.pickups.push(k);});}
+ g.jj332Shift={dx:dx,dy:dy,t:g.t};
+ try{recalc(g);}catch(e){}
+ return true;}
+
+
+
+function jj332Off(g){const k=g&&g.jt332;if(!(k>0)||g.dream201||g.jt332S!==g.stage||!(g.t>=k))return 0;return k;}
+(function(){if(typeof sT!=='function')return;const prev=sT;sT=function(g){const k=jj332Off(g);if(!k)return prev(g);const t=g.t||0;g.t=t-k;try{return prev(g);}finally{g.t=t;}};})();
+function jj332Clock(g,dt){if(g.jt332S!==g.stage||!(g.jt332<=g.t)){g.jt332=0;g.jt332S=g.stage;}g.jt332+=dt;}
+(function(){if(typeof nextStageCore!=='function')return;const prev=nextStageCore;nextStageCore=function(g){if(g){g.jj332=null;g.jt332=0;g.jt332S=null;}return prev.apply(this,arguments);};})();
+
+
+
+(function(){if(typeof t2Start!=='function')return;const prev=t2Start;t2Start=function(g,kind){
+  try{if(jj332On()&&g&&g.p&&!g.jj332)jj332Enter(g);}catch(e){}
+  let r;try{r=prev.apply(this,arguments);}finally{try{if(g&&g.jj332&&!jj332Want(g))jj332Leave(g);}catch(e){}}
+  return r;};})();
+
+(function(){if(typeof jieRestore!=='function')return;const prev=jieRestore;jieRestore=function(g){const r=prev.apply(this,arguments);try{if(g&&g.jj332&&!jj332Want(g))jj332Leave(g);}catch(e){}return r;};})();
+
+(function(){if(typeof step!=='function')return;const prev=step;step=function(g,dt){
+  let t0=0,pre=0;try{if(g&&g.jj332){if(!jj332Want(g))jj332Leave(g);else{t0=g.t||0;pre=dt;jj332Clock(g,dt);}}}catch(e){}
+  const r=prev.apply(this,arguments);
+  try{if(pre&&g){const adv=g.t-t0;if(adv!==pre&&g.jt332S===g.stage)g.jt332=Math.max(0,g.jt332+adv-pre);}
+   if(g&&g.jj332){if(!jj332Want(g))jj332Leave(g);else jj332Scrub(g);}}catch(e){}
+  return r;};})();
+function jj332Scrub(g){if(Array.isArray(g.pickups)&&g.pickups.some(k=>k&&k.kind!=='xp'))g.pickups=g.pickups.filter(k=>k&&k.kind==='xp');}
+
+(function(){if(typeof updateSpawner!=='function')return;const prev=updateSpawner;updateSpawner=function(g,dt){if(jj332In(g))return;return prev.apply(this,arguments);};})();
+
+(function(){if(typeof bossUpdate!=='function')return;const prev=bossUpdate;bossUpdate=function(g,dt){if(jj332In(g))return;return prev.apply(this,arguments);};})();
+
+(function(){if(typeof updateExtCore!=='function')return;const prev=updateExtCore;updateExtCore=function(g,dt){if(!jj332In(g))return prev.apply(this,arguments);
+  const b=g.boss;g.boss=null;try{return prev.apply(this,arguments);}finally{if(g.boss===null)g.boss=b;}};})();
+
+(function(){if(typeof drawExtOverlay!=='function'||typeof drawExtOverlayW!=='function')return;const prev=drawExtOverlay;drawExtOverlay=function(g){if(!jj332In(g))return prev.apply(this,arguments);
+  ctx.save();ctx.translate(-cam.x,-cam.y);try{drawExtOverlayW(g,JJ332_S0,g.p);}finally{ctx.restore();}};})();
+
+(function(){if(typeof wu331Fog!=='function')return;const prev=wu331Fog;wu331Fog=function(g){if(jj332In(g))return false;return prev.apply(this,arguments);};})();
+
+(function(){if(typeof arrowTargets!=='function')return;const prev=arrowTargets;arrowTargets=function(g){const T=prev.apply(this,arguments);if(!jj332In(g)||!Array.isArray(T))return T;return T.filter(t=>t&&t.l==='安');};})();
+
+(function(){if(typeof trialSucceed!=='function')return;const prev=trialSucceed;trialSucceed=function(g,tr){const F0=g&&g.jz320Fx;if(g)g.jj332Shift=null;
+  const r=prev.apply(this,arguments);
+  try{const sh=g&&g.jj332Shift,F=g&&g.jz320Fx;if(sh&&F&&F!==F0){F.x0+=sh.dx;F.y0+=sh.dy;}}catch(e){}
+  return r;};})();
+var V332_JIEJING_READY=true;
+
+
+var QIG332=true;
+var QIG332_BOSS=true;
+function qig332On(g){return !!(QIG332&&typeof v300==='function'&&v300()&&g&&!g.tut&&!g.dream201&&!g.rush&&typeof order207Of==='function');}
+function qig332Order(g){return order207Of(g);}
+function qig332Main(g){return !!g&&qig332Order(g).indexOf(g.stage)>=0;}
+
+function qig332Done(g){const O=qig332Order(g),s=new Set();for(const r of ((g&&g.ledger&&g.ledger.settles)||[]))if(r&&O.indexOf(r.stage)>=0)s.add(r.stage);return s;}
+
+function qig332Start(g){const O=qig332Order(g);for(const r of ((g.ledger&&g.ledger.settles)||[]))if(r&&O.indexOf(r.stage)>=0)return r.stage;return qig332Main(g)?g.stage:O[0];}
+
+function qig332Next(g){const O=qig332Order(g);if(!qig332Main(g))return null;const d=qig332Done(g);d.add(g.stage);if(O.every(s=>d.has(s)))return null;
+ const i0=Math.max(0,O.indexOf(qig332Start(g)));for(let k=1;k<=O.length;k++){const id=O[(i0+k)%O.length];if(!d.has(id))return id;}return null;}
+function qig332Full(g){if(!qig332Main(g))return false;const O=qig332Order(g),d=qig332Done(g);d.add(g.stage);return O.every(s=>d.has(s));}
+
+
+(function(){if(typeof kunNext!=='function')return;const prev=kunNext;kunNext=function(g){const r=prev.apply(this,arguments);
+  try{if(qig332On(g)&&qig332Main(g)&&typeof kunOn==='function'&&kunOn()){const n=qig332Next(g);return n||undefined;}}catch(e){}return r;};})();
+(function(){if(typeof kunSettleHTML!=='function')return;const prev=kunSettleHTML;kunSettleHTML=function(g){let h=prev.apply(this,arguments);
+  try{if(h&&qig332On(g)){const d=qig332Done(g);d.add(g.stage);for(const id of d){const S=STAGES[id];if(!S)continue;h=h.split(S.sub+' '+S.name+'（已通關）').join(S.sub+' '+S.name+'（這一世打過，不算）');}}}catch(e){}return h;};})();
+
+(function(){if(typeof routeOrdinalComplete!=='function')return;const prev=routeOrdinalComplete;routeOrdinalComplete=function(g){if(!qig332On(g))return prev.apply(this,arguments);return qig332Full(g);};})();
+(function(){if(typeof signatureClear!=='function')return;const prev=signatureClear;signatureClear=function(g,stage){if(!qig332On(g))return prev.apply(this,arguments);
+  if(!g||stage!==g.stage||!CLASS_WEAPON[g.cls]||!qig332Main(g))return false;
+  const O=qig332Order(g),id=CLASS_WEAPON[g.cls],state=g.relicPilgrimage,before=qig332Done(g);
+  const opening=g.relicOpening,main=g.weapons[0];
+  const ok=!!(opening&&opening.stage===stage&&opening.id===id&&opening.swapped===false&&main&&main.id===id&&!main.hand);
+  const prior=new Set(before);prior.delete(stage);
+  const was=state?(state.id===id&&state.qualified===true):prior.size===0;
+  const d=new Set(before);d.add(stage);const qualified=ok&&was;
+  g.relicPilgrimage={id,last:d.size,qualified};
+  return d.size>=O.length&&qualified&&signatureGrant(g.cls);};})();
+(function(){if(typeof storyOnEnd!=='function')return;const prev=storyOnEnd;storyOnEnd=function(g){const r=prev.apply(this,arguments);
+  try{if(qig332On(g)&&g.win&&g.stage!=='jingjie'&&typeof STORY_V2!=='undefined'&&STORY_V2&&qig332Full(g)){storyFlag('story_epi',true);storyFlag('story_epi_show',true);}}catch(e){}return r;};})();
+
+function qig332N(g){let n=1;try{n=(typeof archG==='function'&&archG(g)&&typeof archN==='function')?archN(g):((typeof kunOrder==='function')?kunOrder(g):1);}catch(e){}return Math.max(1,Math.min(7,n|0));}
+function qig332BossK(g){if(!QIG332_BOSS||!qig332On(g)||typeof kai196End!=='function')return 1;const i=qig332Order(g).indexOf(g.stage);if(i<0)return 1;const n=qig332N(g);if(n===i+1)return 1;return kai196End(n)/kai196End(i+1);}
+(function(){if(typeof bossStageHp!=='function')return;const prev=bossStageHp;bossStageHp=function(g){const m=prev.apply(this,arguments);let k=1;try{k=qig332BossK(g);}catch(e){}return m*k;};})();
+
+(function(){if(typeof goal197Info!=='function')return;const prev=goal197Info;goal197Info=function(g){const I=prev.apply(this,arguments);
+  try{if(I&&I.n&&qig332On(g)&&qig332Main(g)){const d=qig332Done(g);I.n=d.has(g.stage)?0:Math.min(7,d.size+1);}}catch(e){}return I;};})();
+
+
+var ZK332=true;
+var ZK332_L=190,ZK332_TH=82,ZK332_MASK=150;
+var ZK332_LONG=1.5,ZK332_WIDE=1.5,ZK332_EASE=0.3;
+var ZK332_PAD=12,ZK332_SIDE_MIN=14;
+function zk332On(){return !!(ZK332&&typeof v300==='function'&&v300());}
+function zk332Tr(tr){return !!(zk332On()&&tr&&tr.v2&&tr.kind==='跳鍾馗'&&!tr.qk);}
+
+function zk332Bo(tr){if(!zk332Tr(tr)||!(tr.boost>0))return 0;return Math.max(0,Math.min(1,tr.boost/Math.max(0.01,ZK332_EASE)));}
+function zk332KL(tr){return 1+(ZK332_LONG-1)*zk332Bo(tr);}
+function zk332KW(tr){return 1+(ZK332_WIDE-1)*zk332Bo(tr);}
+
+function zk332Push(g,tr,s,dt){const p=g.p,fx=tr.fx,fy=tr.fy,dx=s.x-p.x,dy=s.y-p.y,al=dx*fx+dy*fy,cr=dx*fy-dy*fx,pe=Math.abs(cr);
+ const kL=zk332KL(tr),kW=zk332KW(tr),L=ZK332_L*kL;if(!(al>0&&al<L))return '';
+ const C0=38+s.r*0.5;if(al<ZK332_L&&pe<C0)return '';
+ const v=150*(tr.boost>0?2:1)*(s.w>1?0.6:1),C=C0*kW;
+ if(pe<C){s.x+=fx*v*dt;s.y+=fy*v*dt;s.hit=0.15;return 'f';}
+ const half=ZK332_TH*kW/2*(al/L),out=Math.max(C+ZK332_SIDE_MIN,half+s.r+ZK332_PAD);
+ if(pe>=out)return '';
+ const sg=cr>=0?1:-1;s.x+=fy*sg*v*dt;s.y+=-fx*sg*v*dt;s.hit=0.15;return 'side';}
+(function(){const S=(typeof T2!=='undefined')&&T2.跳鍾馗;if(!S)return;const u0=S.update;
+ S.update=function(g,tr,dt){const r=u0.apply(this,arguments);
+  try{if(zk332Tr(tr)&&g.trial===tr&&!tr.ok&&tr.sha){let ns=0;for(const s of tr.sha){if(s.out)continue;if(zk332Push(g,tr,s,dt)==='side')ns++;}if(ns)tr.zk332Side=(tr.zk332Side||0)+ns*dt;}}catch(e){}
+  return r;};})();
+
+function zk332Cur(){const tr=(typeof G!=='undefined'&&G)?G.trial:null;return zk332Tr(tr)?tr:null;}
+(function(){if(typeof t2Seg!=='function')return;const prev=t2Seg;
+ t2Seg=function(id,x1,y1,x2,y2,th,a){if(id==='trial_zhongkui_beam'){const tr=zk332Cur();if(tr&&zk332Bo(tr)>0){const kL=zk332KL(tr),kW=zk332KW(tr);
+   return prev.call(this,id,x1,y1,x1+(x2-x1)*kL,y1+(y2-y1)*kL,th*kW,a);}}
+  return prev.apply(this,arguments);};})();
+(function(){if(typeof t2Fit!=='function')return;const prev=t2Fit;
+ t2Fit=function(id,cx,cy,worldW,a,worldH){if(id==='trial_zhongkui_mask'){const tr=zk332Cur();if(tr&&zk332Bo(tr)>0){const m=ZK332_MASK*(zk332KL(tr)-1);
+   return prev.call(this,id,cx+tr.fx*m,cy+tr.fy*m,worldW,a,worldH);}}
+  return prev.apply(this,arguments);};})();
+var V332_ZHONGKUI_READY=true;
 
 const KUNDAO_SKY = {
  "title_bg.webp": [
