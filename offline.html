@@ -909,7 +909,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326'];   
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327'];   
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -932,7 +932,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.327';
+const GAME_VERSION='v0.328';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -18639,6 +18639,30 @@ function st327Sync(){if(!st327Real())return;const lay=document.getElementById('p
   if(id==='pick'){try{st327Sync();if(!was&&ST327.ui&&st327On()){ST327.ui.tabs.scrollLeft=0;st327Nav();}}catch(e){try{console.error(e);}catch(_){}}}
   return r;};})();
 
+
+var TAL328=true;
+var TAL328_MORE=['shuangjian','shuangfu'];
+function tal328On(g){return !!(TAL328&&typeof v300==='function'&&v300()&&g&&g.arch&&!g.arch.ou&&typeof qi300G==='function'&&qi300G(g)&&typeof tal195Gen==='function');}
+
+function tal328Gen(g,id){return TAL328_MORE.indexOf(id)>=0&&tal328On(g)&&tal195Gen(g,id);}
+
+function tal328Extra(g){if(!tal328On(g))return 0;let n=0;for(const id of TAL328_MORE)if(tal195Gen(g,id))n+=talentLv(g,id);return n;}
+
+function tal328Desc(g,id){if(!tal328Gen(g,id))return null;const w=archMain(g);if(!w||!WEAPONS[w.id])return null;const nm=WEAPONS[w.id].names[0],u=(typeof qi300Unit==='function')?qi300Unit(w.id):'份';
+ return [nm+'每次出手多一'+u,nm+'每次出手再多一'+u];}
+
+(function(){if(typeof v3Extra!=='function')return;const prev=v3Extra;v3Extra=function(g){return prev(g)+tal328Extra(g);};})();
+(function(){if(typeof tal195Lv!=='function')return;const prev=tal195Lv;tal195Lv=function(g,id){if(tal328Gen(g,id))return 0;return prev(g,id);};})();
+
+(function(){if(typeof talentOptions!=='function')return;const prev=talentOptions;talentOptions=function(g){const L=prev.apply(this,arguments);
+  try{for(const o of (L||[])){if(!o||o.kind!=='talent')continue;const D=tal328Desc(g,o.id);if(D)o.sub=D[Math.min(1,(g.talents[o.id]||0))];}}catch(e){}return L;};})();
+
+function tal328Yao(g,src){if(!src||src.z328||!tal328On(g)||g.cls!=='jian')return 1;const lv=talentLv(g,'zhanyao');if(!lv)return 1;
+ const w=src.weapon||(src.qw&&g.weapons.find(x=>x.id===src.qw));if(!w||w.id==='sword'||!archIsM(g,w))return 1;return 1+0.25*lv;}
+(function(){if(typeof dealDamage!=='function')return;const prev=dealDamage;dealDamage=function(g,e,base,elem,src){
+  try{if(e&&(e.cls==='妖'||e.cls==='妖王')){const k=tal328Yao(g,src);if(k>1){src.z328=1;src.vsYao=(src.vsYao||1)*k;}}}catch(er){}
+  return prev.call(this,g,e,base,elem,src);};})();
+
 const KUNDAO_SKY = {
  "title_bg.webp": [
   "c93054c825a4",
@@ -19011,8 +19035,10 @@ function markRingFire(g, projectile, lane, count, zone) {
     }
     return wallet.offer.filter(id => eligible.has(id)).map(id => {
       const talent = eligible.get(id);
-      const descriptions = typeof tal195Gen === 'function' && typeof TAL195 !== 'undefined' &&
-        TAL195[id] && tal195Gen(g, id) ? TAL195[id].t : talent.t;
+
+      const descriptions = (typeof tal328Desc === 'function' && tal328Desc(g, id)) ||
+        (typeof tal195Gen === 'function' && typeof TAL195 !== 'undefined' &&
+        TAL195[id] && tal195Gen(g, id) ? TAL195[id].t : talent.t);
       return {kind:'talent', id, title:talent.name + '・初階', sub:descriptions[0],
         tag:'初階天賦', routeAward:wallet.passed};
     });
