@@ -913,7 +913,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329'];   
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330'];   
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -936,7 +936,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.330';
+const GAME_VERSION='v0.331';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -3349,7 +3349,7 @@ function extQiji(g){const p=g.p;if(g.qiji>0){if(talentLv(g,'jiulong')&&!g.jiulon
  g.qiji=8;g.qijiCd=jtOn(g)?JT_QIJI_CD:90;p.iframe=Math.max(p.iframe,8);g.ledger.godUsed++;g.qijiEnd=true;if(talentLv(g,'baopinang')>=2)p.shields++;const id='zhongtan';g.lastDeity=id;deityRec(id).xp++;banner('起乩：中壇元帥附身 8 秒，無敵（含瘟、抓取、落穴）、法器威力 ×2',3);}
 
 function updateExtCore(g,dt){const p=g.p,S=stageDef(g);updateXfx(g,dt);
- if(g.extStage!==g.stage){g.mirrorFloor=false;g.npcs=[];   if(g.stage==='zhongyuan'){g.npcs.push({spr:'deity_dashiye',x:g.rock.x+340,y:g.rock.y+90,w:170},{spr:'npc_elder',x:g.rock.x-320,y:g.rock.y+120,w:54,bob:1.5},{spr:'npc_villager',x:g.rock.x-240,y:g.rock.y+160,w:52,bob:1.5});}if(g.t<1&&(g.carryW||g.carryB)){const cw=g.carryW?g.weapons.find(w=>w.id===g.carryW):null;   if(cw||g.carryB)banner('承襲上一世：'+(cw?tierName(cw):'')+(g.carryB?(cw?'、':'')+g.carryB:'')+' 隨你開局',3);g.carryW=null;g.carryB=null;}g.deliver=null;g.rush=null;g.countdown=0;g.evil=0;g.darkR=S.dark?220:0;g.jiajiang=null;g.jiajiangs=null;g.evT=0;g.fogT=0;g.lightT=0;g.puduT=0;g.bridgeT=0;g.paperT=0;g.lanternT=0;g.rushNext=0;if(g.cls==='jitong'&&talentLv(g,'baopinang')&&!g.baopiGiven){g.baopiGiven=true;p.shields+=talentLv(g,'baopinang');}g.extStage=g.stage;}
+ if(g.extStage!==g.stage){g.mirrorFloor=false;g.npcs=[];   if(g.stage==='zhongyuan'){g.npcs.push({spr:'deity_dashiye',x:g.rock.x+340,y:g.rock.y+90,w:170},{spr:'npc_elder',x:g.rock.x-320,y:g.rock.y+120,w:54,bob:1.5},{spr:'npc_villager',x:g.rock.x-240,y:g.rock.y+160,w:52,bob:1.5});}if(g.t<1&&(g.carryW||g.carryB)){const cw=g.carryW?g.weapons.find(w=>w.id===g.carryW):null;   if(cw||g.carryB)banner('承襲上一世：'+(cw?tierName(cw):'')+(g.carryB?(cw?'、':'')+g.carryB:'')+' 隨你開局',3);g.carryW=null;g.carryB=null;}g.deliver=null;g.rush=null;g.countdown=0;g.evil=0;g.darkR=S.dark?((typeof dark331R==='function')?dark331R(g):220):0;   g.jiajiang=null;g.jiajiangs=null;g.evT=0;g.fogT=0;g.lightT=0;g.puduT=0;g.bridgeT=0;g.paperT=0;g.lanternT=0;g.rushNext=0;if(g.cls==='jitong'&&talentLv(g,'baopinang')&&!g.baopiGiven){g.baopiGiven=true;p.shields+=talentLv(g,'baopinang');}g.extStage=g.stage;}
  if(!g.yinbingDone&&SAVE.temple&&SAVE.temple.yinbing){g.yinbingDone=true;const fid=SAVE.temple.yinbing;delete SAVE.temple.yinbing;store();for(let i=0;i<2;i++){const a=i?Math.PI*0.75:Math.PI*0.25;g.allies.push({x:p.x+Math.cos(a)*60,y:p.y+Math.sin(a)*60,ox:Math.cos(a)*60,oy:Math.sin(a)*60,t:1e9,c:'#9A6BD6',n:'陰',elem:null,spr:'enemy_zhiren',faith:fid});}banner('借陰兵：'+FAITHS[fid].name+'的紙人兵兩名隨行一世',3);}
  g.evil=(typeof evilLife==='function')?evilLife(g):(g.ledger.kingsKilled||0)*15;g.burnN=0;   for(const z of g.zones)if(z.kind==='burn')g.burnN++;
 
@@ -8075,7 +8075,7 @@ var HOW193=[['目標',['撐到第 8 分鐘，打倒首領就過關','拖到第 1
  ['相剋',['五行與陰陽相剋：打得更痛；被剋就弱','打中時會跳「剋」或「弱」']],
  ['收妖',['中首領打到瀕死會停手，走近三選一','收服要擲筊，成了當靈獸跟著打','只有鎮破會累積惡念']],
  ['渡劫',['第 7、12、15 級，升級時多一張「渡劫」','沒過過的劫難，先帶你練一次','過了升小境、選天賦；沒過退一級、靈氣歸零','大境的上限每過一關開一階','首領登場後不能渡劫']],
- ['土地公廟',['站 3 秒上香：庇佑、技能，有時有神諭','上香那 3 秒無敵，每秒回血 5%','快沒血時，庇佑自動無敵 5 秒','跟著畫面邊緣的「廟」字找廟']],
+ ['土地公廟',['站 3 秒上香：庇佑、技能，有時有神諭','上香那 3 秒無敵，每秒回血 5%','快沒血時，庇佑自動無敵 5 秒','偶爾遇到別的神明的廟：神緣 +1，保佑 15 秒','跟著畫面邊緣的「廟」字找廟']],
  ['首領戰',['首領血量過半，陣頭來助陣','照提示把陣位踩完，才能再傷到牠']],
  ['過關與身故',['過關只帶一項法寶與一隻靈獸','靈獸可以安置到五營','頭一次打通，得到那裡的桌布','身故到冥府結算，拿道行修天賦']],
  ['廟埕',['香火求籤、進香；靈獸派駐五營','五營加持各不同；靈獸與方位五行相生，中營靈獸更強']],
@@ -18830,9 +18830,9 @@ var V330_SHAYING_READY=true;
 
 
 var TDY330=true;
-var TDY330_ADD=10;
+var TDY330_K=0.1;
 var TDY330_BEAST='tiandeng_yao',TDY330_STAGE='fucheng';
-function tdy330Add(g){try{return (TDY330&&typeof v300==='function'&&v300()&&g&&g.stage===TDY330_STAGE&&g.darkR>0&&Array.isArray(g.beasts)&&g.beasts.some(b=>b&&b.id===TDY330_BEAST))?(+TDY330_ADD||0):0;}catch(e){return 0;}}
+function tdy330Add(g){try{return (TDY330&&typeof v300==='function'&&v300()&&g&&g.stage===TDY330_STAGE&&g.darkR>0&&Array.isArray(g.beasts)&&g.beasts.some(b=>b&&b.id===TDY330_BEAST))?g.darkR*(+TDY330_K||0):0;}catch(e){return 0;}}
 (function(){if(typeof drawExtOverlayW!=='function')return;const prev=drawExtOverlayW;drawExtOverlayW=function(g,S,p){const add=tdy330Add(g);if(!add)return prev.apply(this,arguments);
   const r0=g.darkR;g.darkR=r0+add;try{return prev.apply(this,arguments);}finally{g.darkR=r0;}};})();
 
@@ -18848,6 +18848,114 @@ function xuan330Sync(){try{if(typeof document==='undefined'||!document.getElemen
   if(!st){st=document.createElement('style');st.id='xuan330';document.head.appendChild(st);}const t=xuan330CssText();if(st.textContent!==t)st.textContent=t;return true;}catch(e){return false;}}
 (function(){if(typeof show!=='function')return;const prev=show;show=function(){try{xuan330Sync();}catch(e){}return prev.apply(this,arguments);};})();
 xuan330Sync();
+
+
+var SM331=true;
+var SM331_P=0.10;
+var SM331_T=15;
+var SM331_K=0.8;
+var SM331_YUAN=1;
+var SM331_NOT=['tudigong'];
+var SM331_HURT=0.49;
+var SM331S={id:null,quiet:false};
+function sm331On(g){return !!(SM331&&typeof v300==='function'&&v300()&&g&&g.p);}
+function sm331Name(id){const D=DEITIES[id];if(!D)return '';return /廟$/.test(D.name)?D.name:D.name+'廟';}
+function sm331HurtMul(){return 1-SM331_K*(1-SM331_HURT);}
+
+(function(){if(typeof placeShrine!=='function')return;const prev=placeShrine;placeShrine=function(g,sh){const r=prev.apply(this,arguments);
+  try{if(g&&sh){g.sm331N=(g.sm331N||0)+1;const sd=((((g.seed!=null)?g.seed:RNG_SEED)|0)^0x534D3331)>>>0,rn=chunkRng(sd,g.sm331N,331);sh.sm331U=[rn(),rn()];sh.god331=null;sh.sm331Done=false;sh.sm331Seen=false;}}catch(e){}return r;};})();
+function sm331Pick(g,u){const W=[];let sum=0;for(const id of Object.keys(DEITIES)){if(SM331_NOT.indexOf(id)>=0)continue;let w=0;try{w=+deityWeight(g,id)||0;}catch(e){}if(w>0){W.push([id,w]);sum+=w;}}
+ if(!(sum>0))return null;let x=u*sum;for(const q of W){x-=q[1];if(x<0)return q[0];}return W[W.length-1][0];}
+function sm331Resolve(g,s){const U=s.sm331U;if(!U)return;s.sm331U=null;s.god331=(sm331On(g)&&U[0]<SM331_P)?sm331Pick(g,U[1]):null;}
+
+(function(){if(typeof pickDeity!=='function')return;const prev=pickDeity;pickDeity=function(g){if(SM331S.id&&DEITIES[SM331S.id])return SM331S.id;return prev.apply(this,arguments);};})();
+(function(){if(typeof descMul!=='function')return;const prev=descMul;descMul=function(g){const m=prev.apply(this,arguments);return SM331S.id?m*SM331_K:m;};})();
+(function(){if(typeof banner!=='function')return;const prev=banner;banner=function(){if(SM331S.quiet)return;return prev.apply(this,arguments);};})();
+function sm331Grant(g,s){const id=s.god331,D=DEITIES[id];if(!D)return false;const rec=deityRec(id),xp0=rec.xp||0,cd0=g.god?g.god.cd:0;
+ SM331S.id=id;SM331S.quiet=true;try{descend(g);}catch(e){}finally{SM331S.id=null;SM331S.quiet=false;}
+ const r2=deityRec(id);r2.xp=xp0+SM331_YUAN;r2.level=Math.min(5,Math.floor(r2.xp/5));if(g.god)g.god.cd=cd0;
+ g.sm331={t:SM331_T,id:id};g.ledger.sm331=(g.ledger.sm331||0)+1;try{store();}catch(e){}
+ try{banner(sm331Name(id)+'：'+((typeof dxYuan==='function')?dxYuan():'神緣')+' +'+SM331_YUAN+'，'+D.name+'保佑 '+SM331_T+' 秒',3.5);}catch(e){}return true;}
+function sm331Tick(g,dt){const p=g.p;
+ for(const s of (g.shrines||[])){if(s.sm331U)sm331Resolve(g,s);if(!s.god331)continue;
+  if(s.used){if(!s.sm331Done){s.sm331Done=true;sm331Grant(g,s);}continue;}
+  if(!s.sm331Seen&&Math.abs(s.x-p.x)<VW*0.5&&Math.abs(s.y-p.y)<VH*0.5){s.sm331Seen=true;try{toast('遇見'+sm331Name(s.god331)+'：上香'+((typeof dxYuan==='function')?dxYuan():'神緣')+' +'+SM331_YUAN+'，並得保佑 '+SM331_T+' 秒',3.5);}catch(e){}}}
+ const B=g.sm331;if(B){B.t-=dt;if(!(B.t>0))g.sm331=null;}}
+(function(){if(typeof updateZones!=='function')return;const prev=updateZones;updateZones=function(g,dt){const r=prev.apply(this,arguments);
+  try{if(sm331On(g)&&!g.over)sm331Tick(g,dt);}catch(e){}return r;};})();
+
+function sm331Guard(g){return !!(g&&g.sm331&&g.sm331.t>0&&sm331On(g)&&!(g.god&&g.god.active>0));}
+(function(){if(typeof hurtPlayer!=='function')return;const prev=hurtPlayer;hurtPlayer=function(g,amt,elem,who){
+  let k=1;try{if(sm331Guard(g))k=sm331HurtMul();}catch(e){}return prev.call(this,g,k===1?amt:amt*k,elem,who);};})();
+
+function sm331Label(t,x,y,a){ctx.save();ctx.font='bold '+wpx(13)+'px sans-serif';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(60,30,10,.85)';ctx.globalAlpha=a;ctx.strokeText(t,x,y);ctx.fillStyle='#FFE9A8';ctx.fillText(t,x,y);ctx.restore();}
+function sm331Draw(g){const p=g.p;
+ for(const s of (g.shrines||[])){const id=s.god331;if(!id||s.used)continue;if(typeof ART_VISIBLE==='function'&&!ART_VISIBLE(s.x,s.y,220))continue;
+  const top=s.y-122,bob=Math.sin(g.t*2.2)*2,ha=spr('fx_shrine_warm_halo'),di=spr('deity_'+id),dw=54,dh=di?dw*di.naturalHeight/di.naturalWidth:0;
+  if(ha)drawSpr(ha,s.x,top-dh*0.5+bob,170,false,0.55+0.08*Math.sin(g.t*3));
+  if(di)drawSprAnchor(di,s.x,top+bob,dw,0.5,1,0.97);
+  sm331Label(sm331Name(id),s.x,top-dh-7+bob,1);}
+ const B=g.sm331;if(B&&B.t>0&&DEITIES[B.id]){const pw=(typeof heroBaseW==='function')?heroBaseW(g):51,a=Math.min(1,(SM331_T-B.t)/0.6,B.t/1.2),di=spr('deity_'+B.id),y0=p.y-pw*1.35-Math.sin(g.t*2.5)*3,dw=pw*1.15,dh=di?dw*di.naturalHeight/di.naturalWidth:0;
+  if(di)drawSprAnchor(di,p.x,y0,dw,0.5,1,0.6*a);
+  sm331Label(DEITIES[B.id].name+'保佑 '+Math.ceil(B.t),p.x,y0-dh-5,a);}}
+(function(){if(typeof drawExtOverlayW!=='function')return;const prev=drawExtOverlayW;drawExtOverlayW=function(g,S,p){const r=prev.apply(this,arguments);try{if(sm331On(g))sm331Draw(g);}catch(e){}return r;};})();
+
+
+var DARK331=true;
+var DARK331_R=200;
+function dark331R(g){return (DARK331&&typeof v300==='function'&&v300())?DARK331_R:220;}
+
+
+var WU331=true;
+var WU331_A=0.90,WU331_A_HEAVY=0.94;
+var WU331_R=340;
+var WU331_FU=0.95;
+var WU331_WID='fu';
+function wu331On(){return !!(WU331&&typeof v300==='function'&&v300());}
+(function(){if(typeof fogA!=='function')return;const prev=fogA;fogA=function(heavy){if(!wu331On()||(typeof FOG_V192!=='undefined'&&!FOG_V192))return prev.apply(this,arguments);return heavy?WU331_A_HEAVY:WU331_A;};})();
+
+function wu331R(g){return wu331On()?WU331_R:400;}
+
+(function(){if(typeof visionMist!=='function')return;const prev=visionMist;visionMist=function(g,p,heavy,a1){if(heavy||!wu331On()||WU331_R===400)return prev.apply(this,arguments);
+  const holes=visionLights(g),r=WU331_R;holes.push([p.x,p.y,r*0.42,r]);if(!visionDraw('rgba(200,200,210,'+a1.toFixed(3)+')',holes))return false;lanGlow(g);return true;};})();
+
+(function(){if(typeof fogPrep!=='function')return;const prev=fogPrep;fogPrep=function(g){const r0=prev.apply(this,arguments);
+  try{if(g&&g.fogHoles&&g.fogHoles.length&&wu331On()&&WU331_R!==400&&!(g.fogT>0)){const p=g.p,r=WU331_R;g.fogHoles[g.fogHoles.length-1]=[p.x,p.y,r*0.42,r];}}catch(e){}return r0;};})();
+
+function wu331Fog(g){if(!g)return false;if(g.fogT>0)return true;const S=(typeof stageDef==='function')?stageDef(g):null;return !!(S&&S.mist&&!(g.lanternBuff>0));}
+function wu331Mul(g,src){if(!wu331On()||!src||typeof pfxWid!=='function'||pfxWid(src)!==WU331_WID)return 1;return wu331Fog(g)?WU331_FU:1;}
+(function(){if(typeof dealDamage!=='function')return;const prev=dealDamage;dealDamage=function(g,e,base,elem,src){
+  let k=1;try{k=wu331Mul(g,src);}catch(er){}return prev.call(this,g,e,k===1?base:base*k,elem,src);};})();
+
+function wu331Tip(g){if(!wu331On()||!g||!g.p||g.over||g.wu331Tip===g.stage||!(g.t>10))return;const S=(typeof stageDef==='function')?stageDef(g):null;if(!S||!S.mist)return;
+ g.wu331Tip=g.stage;if(!(g.weapons||[]).some(w=>w&&w.id===WU331_WID))return;
+ try{toast('山霧受潮：'+WEAPONS[WU331_WID].names[0]+'傷害 −'+Math.round((1-WU331_FU)*100)+'%，天燈驅霧時不扣',3);}catch(e){}}
+(function(){if(typeof updateZones!=='function')return;const prev=updateZones;updateZones=function(g,dt){const r=prev.apply(this,arguments);try{wu331Tip(g);}catch(e){}return r;};})();
+
+
+var XUAN331=true;
+var XUAN331_MODE='frame';
+var XUAN331_ART='ui_hunjing_frame_kuai';
+var XUAN331_SLICE='34.375%';
+var XUAN331_W=18;
+var XUAN331_OUT=11;
+var XUAN331_SHADE=0.3;
+var XUAN331_SHADE_BOTH=0.26;
+function xuan331Url(){try{const id=XUAN331_ART;if(typeof ASSETS==='undefined'||!ASSETS||!ASSETS.meta||!ASSETS.meta[id])return null;
+  return (typeof assetURLhi==='function'?assetURLhi(id):null)||(typeof assetURL==='function'?assetURL(id):null)||null;}catch(e){return null;}}
+function xuan331CssText(url){const mode=String(XUAN331_MODE||'frame'),S='.bk325 button.opt.bk325-tab[aria-selected=true]',N='.bk325 button.opt.bk325-tab:not([aria-selected=true])';
+ const wantFrame=(mode==='frame'||mode==='both'),wantShade=(mode==='shade'||mode==='both');let css='';
+ if(wantFrame&&url)css+=S+'{outline:none;box-shadow:none;border-image:url("'+url+'") '+XUAN331_SLICE+' / '+(+XUAN331_W||18)+'px / '+(+XUAN331_OUT||0)+'px stretch}';
+ else if(mode==='shade')css+=S+'{outline:2px solid #13616c;outline-offset:-3px;box-shadow:none}';
+ if(wantShade){const a=Math.max(0,Math.min(1,+(mode==='both'?XUAN331_SHADE_BOTH:XUAN331_SHADE)||0));
+  css+=N+'::after{content:"";position:absolute;inset:-2px;border-radius:inherit;background:rgba(34,24,18,'+a+');pointer-events:none}.bk325-tab .bk325-mark{z-index:1}';}
+ return css;}
+function xuan331Sync(){try{if(typeof document==='undefined'||!document.getElementById||!document.head)return false;let st=document.getElementById('xuan331');
+  if(!XUAN331){if(st)st.remove();return false;}
+  const t=xuan331CssText(xuan331Url());if(!t){if(st)st.remove();return false;}
+  if(!st){st=document.createElement('style');st.id='xuan331';document.head.appendChild(st);}if(st.textContent!==t)st.textContent=t;return true;}catch(e){return false;}}
+(function(){if(typeof show!=='function')return;const prev=show;show=function(){try{xuan331Sync();}catch(e){}return prev.apply(this,arguments);};})();
+xuan331Sync();
 
 const KUNDAO_SKY = {
  "title_bg.webp": [
