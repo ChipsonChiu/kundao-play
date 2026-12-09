@@ -465,7 +465,7 @@ body .layer .fu button.open325.open325-hue:not(:disabled){filter:hue-rotate(204d
     <p>相剋：法器與妖怪都有五行與陰陽。相剋傷害提高、被剋降低，打中時會跳「剋」或「弱」。</p>
     <p>收妖：把中首領打到瀕死，牠會停手一會兒；走近可以選收服、放行或鎮破。收服要擲筊，成了就當靈獸跟著你打；只有鎮破會累積惡念。</p>
     <p>渡劫：升到第 7、12、15 級，升級選單會多一張「渡劫」，在獨立的劫境裡進行。還沒通過過的劫難會先帶你練習一次。過了升小境、選天賦；沒過會退回上一級、靈氣歸零。大境的上限每過一關往上開一階。首領登場後不能渡劫。</p>
-    <p>土地公廟：站 3 秒上香，得一次庇佑與一項技能，有時還有神諭；快沒血時庇佑自動無敵 5 秒。找不到廟就順著畫面邊緣的「廟」字走。</p>
+    <p>土地公廟：站 3 秒上香，得一次庇佑與一項技能，有時還有神諭；上香那 3 秒無敵、每秒回血 5%；快沒血時庇佑自動無敵 5 秒。</p>
     <p>首領戰：首領血量過半，地方的陣頭會來助陣；照畫面上的提示把陣位踩完，才能再傷到牠。</p>
     <p>過關與身故：過關只能帶一項法寶與一隻靈獸到下一關，靈獸可以安置到五營；第一次打通一個地方，會得到那裡的桌布。身故會到冥府結算，拿道行修累世天賦。</p>
     <p>廟埕：香火可以求籤、進香；收服過的靈獸可以派駐五營。</p>
@@ -913,7 +913,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328'];   
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329'];   
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -936,7 +936,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.329';
+const GAME_VERSION='v0.330';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -2794,6 +2794,12 @@ function artNine(im,x,y,w,h){
  const sx=[0,s,sw-s,sw],sy=[0,s2,sh-s2,sh],dx=[x,x+d,x+w-d,x+w],dy=[y,y+d2,y+h-d2,y+h];
  for(let j=0;j<3;j++)for(let i=0;i<3;i++)ctx.drawImage(im,sx[i],sy[j],sx[i+1]-sx[i],sy[j+1]-sy[j],dx[i],dy[j],dx[i+1]-dx[i],dy[j+1]-dy[j]);
 }
+
+
+
+var HUDTOG330=true;
+var HUDTOG330_DY=6;
+function hudTog330Dy(){return (typeof HUDTOG330!=='undefined'&&HUDTOG330)?(+HUDTOG330_DY||0):0;}
 function drawHUD(g){
 
  if(TOUCH){const bc=document.getElementById('tCap'),bg=document.getElementById('tGod'),bl=document.getElementById('tCapL'),gl2=document.getElementById('tGodL');const c=g.capture;
@@ -2872,8 +2878,8 @@ function drawHUD(g){
  }
 
  {const tg=document.getElementById('hudTog');if(tg){if(!ASSETS.hudTogWired){ASSETS.hudTogWired=true;tg.addEventListener('click',()=>{const cur=(SAVE.settings.hudOpen!==undefined)?!!SAVE.settings.hudOpen:!TOUCH;SAVE.settings.hudOpen=!cur;try{store();}catch(e){}});}
-  const txt=open?'收合 ▴':'展開 ▾';if(tg.textContent!==txt)tg.textContent=txt;const z=(typeof ZOOM_UI==='number'&&ZOOM_UI>0)?ZOOM_UI:1;const L=Math.round((x+w-64)*z)+'px',T=Math.round((y+panelH-11)*z)+'px';if(tg.style.left!==L)tg.style.left=L;if(tg.style.top!==T)tg.style.top=T;const want=LAYER_ON?'none':'block';if(tg.style.display!==want)tg.style.display=want;}}
- let stackY=y+panelH+16;if(typeof hudBuffRow==='function')stackY=hudBuffRow(g,x,stackY,w,UIR);
+  const txt=open?'收合 ▴':'展開 ▾';if(tg.textContent!==txt)tg.textContent=txt;const z=(typeof ZOOM_UI==='number'&&ZOOM_UI>0)?ZOOM_UI:1;const L=Math.round((x+w-64)*z)+'px',T=Math.round((y+panelH-11+hudTog330Dy())*z)+'px';if(tg.style.left!==L)tg.style.left=L;if(tg.style.top!==T)tg.style.top=T;const want=LAYER_ON?'none':'block';if(tg.style.display!==want)tg.style.display=want;}}
+ let stackY=y+panelH+16+hudTog330Dy();if(typeof hudBuffRow==='function')stackY=hudBuffRow(g,x,stackY,w,UIR);
  const touchOn=document.getElementById('touch').classList.contains('on');const lower=VH-14-bottom-(touchOn?190:0);
 
   let rightY=y;
@@ -8069,7 +8075,7 @@ var HOW193=[['目標',['撐到第 8 分鐘，打倒首領就過關','拖到第 1
  ['相剋',['五行與陰陽相剋：打得更痛；被剋就弱','打中時會跳「剋」或「弱」']],
  ['收妖',['中首領打到瀕死會停手，走近三選一','收服要擲筊，成了當靈獸跟著打','只有鎮破會累積惡念']],
  ['渡劫',['第 7、12、15 級，升級時多一張「渡劫」','沒過過的劫難，先帶你練一次','過了升小境、選天賦；沒過退一級、靈氣歸零','大境的上限每過一關開一階','首領登場後不能渡劫']],
- ['土地公廟',['站 3 秒上香：庇佑、技能，有時有神諭','快沒血時，庇佑自動無敵 5 秒','跟著畫面邊緣的「廟」字找廟']],
+ ['土地公廟',['站 3 秒上香：庇佑、技能，有時有神諭','上香那 3 秒無敵，每秒回血 5%','快沒血時，庇佑自動無敵 5 秒','跟著畫面邊緣的「廟」字找廟']],
  ['首領戰',['首領血量過半，陣頭來助陣','照提示把陣位踩完，才能再傷到牠']],
  ['過關與身故',['過關只帶一項法寶與一隻靈獸','靈獸可以安置到五營','頭一次打通，得到那裡的桌布','身故到冥府結算，拿道行修天賦']],
  ['廟埕',['香火求籤、進香；靈獸派駐五營','五營加持各不同；靈獸與方位五行相生，中營靈獸更強']],
@@ -18683,6 +18689,165 @@ function pause329Fit(){if(typeof document==='undefined'||!document.getElementByI
  if(zb.parentNode!==row){const old=zb.parentNode;row.insertBefore(zb,res);if(old&&old!==row&&old.parentNode&&old.removeChild&&!(old.children&&old.children.length))old.parentNode.removeChild(old);}
  const on=!(zb.style&&zb.style.display==='none');row.classList.toggle('pz329',on);return on;}
 (function(){if(typeof openPause!=='function')return;const prev=openPause;openPause=function(g,why){const r=prev.apply(this,arguments);try{pause329Fit();}catch(e){}return r;};})();
+
+
+var GOD330=true;
+function god330Cd(g){try{if(!g)return 0;if(g.cls==='jitong')return Math.max(0,+g.qijiCd||0);return Math.max(0,(g.god&&+g.god.cd)||0);}catch(e){return 0;}}
+function god330CssText(){return '#tGod.cd330{filter:none;opacity:1;background-color:transparent;background-position:center;background-size:contain;background-repeat:no-repeat}#tGod.cd330::before{opacity:1}'+   
+  '#tGod.cd330::after{content:attr(data-cd330);opacity:1;background:rgba(22,26,22,.6);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;line-height:1;color:#FFF3C8;text-shadow:0 1px 2px rgba(0,0,0,.85)}';}
+function god330Css(){try{if(typeof document==='undefined'||!document.getElementById||!document.head)return;let st=document.getElementById('god330');
+  if(!GOD330){if(st)st.remove();return;}
+  if(!st){st=document.createElement('style');st.id='god330';document.head.appendChild(st);}const t=god330CssText();if(st.textContent!==t)st.textContent=t;}catch(e){}}
+function god330Sync(g){try{if(typeof document==='undefined'||!document.getElementById||!g)return;const b=document.getElementById('tGod'),l=document.getElementById('tGodL');if(!b||!b.classList||!b.style)return;
+  if(!GOD330){if(b.classList.contains('cd330')){b.classList.remove('cd330');b.dataset.cd330='';}god330Css();return;}
+  god330Css();const cd=god330Cd(g),on=cd>0;
+  if(on){if(!(g._god330Max>=cd))g._god330Max=cd;}else g._god330Max=0;
+  const fr=on?(cd/(g._god330Max||1)).toFixed(3):'0';if(b.style.getPropertyValue('--cdp')!==fr)b.style.setProperty('--cdp',fr);
+  b.classList.toggle('cd',on);if(l&&l.classList)l.classList.toggle('cd',on);b.classList.toggle('cd330',on);
+  const n=on?String(Math.ceil(cd)):'';if(b.dataset.cd330!==n)b.dataset.cd330=n;}catch(e){}}
+(function(){if(typeof drawHUD!=='function')return;const prev=drawHUD;drawHUD=function(g){const r=prev.apply(this,arguments);try{if(typeof TOUCH!=='undefined'&&TOUCH)god330Sync(g);}catch(e){}return r;};})();
+
+
+var LATIN330=true;
+var LATIN330_RANGE='U+25,U+2B-3A,U+41-5A,U+61-7A,U+D7';
+var LATIN330_FILE='assets/fonts/kd-latin.woff2';
+function latin330CssText(){const f=(fam,w)=>'@font-face{font-family:"'+fam+'";src:url('+LATIN330_FILE+') format("woff2");'+(w?'font-weight:'+w+';':'')+'font-display:swap;unicode-range:'+LATIN330_RANGE+'}';
+ return f('Kundao Song','700')+f('Kundao Hei','400 700')+f('Kundao Kai','');}
+function latin330Sync(){try{if(typeof document==='undefined'||!document.getElementById||!document.head)return false;let st=document.getElementById('latin330');
+  const on=!!(LATIN330&&(typeof FONT_V193==='undefined'||FONT_V193));
+  if(!on){if(st)st.remove();return false;}
+  if(!st){st=document.createElement('style');st.id='latin330';document.head.appendChild(st);}const t=latin330CssText();if(st.textContent!==t)st.textContent=t;
+  if(document.fonts&&document.fonts.load){const kai=(typeof FONT_KAI_V193!=='undefined')&&!!FONT_KAI_V193;
+   for(const f of ['700 16px '+FONT_UI,'700 16px '+FONT_TI].concat(kai?['16px '+FONT_KAI]:[])){try{const pr=document.fonts.load(f,'0123456789Aa');if(pr&&pr.catch)pr.catch(()=>{});}catch(e){}}}
+  return true;}catch(e){return false;}}
+(function(){if(typeof fontSync!=='function')return;const prev=fontSync;fontSync=function(){const r=prev.apply(this,arguments);latin330Sync();return r;};})();
+latin330Sync();
+
+
+var MIAO330=true;
+var MIAO330_T=3;
+var MIAO330_HEAL=0.05;
+var MIAO330_CD=20;
+var MIAO330_R=50;
+function miao330On(g){return !!(MIAO330&&typeof v300==='function'&&v300()&&g&&g.p&&!g.over);}
+function miao330Grant(g,s){const p=g.p;p.iframe=Math.max(p.iframe||0,MIAO330_T);g.miao330={n:0,acc:0};s.m330Cd=MIAO330_CD;
+ try{toast('廟境：無敵 '+MIAO330_T+' 秒，每秒回血 '+Math.round(MIAO330_HEAL*100)+'%');}catch(e){}}
+function miao330Tick(g,dt){const p=g.p,jie=(typeof jieSpace==='function'&&jieSpace(g));
+ for(const s of (g.shrines||[])){
+  if(s.used){s.m330In=false;s.m330Cd=0;continue;}
+  if(s.m330Cd>0)s.m330Cd=Math.max(0,s.m330Cd-dt);
+  const inR=!jie&&d2(p,s)<MIAO330_R*MIAO330_R;
+  if(inR&&!s.m330In&&!(s.m330Cd>0))miao330Grant(g,s);
+  s.m330In=inR;}
+ const M=g.miao330;if(M){M.acc+=dt;const N=Math.max(1,Math.round(MIAO330_T));
+  while(M.acc>=1-1e-9&&M.n<N){M.acc-=1;M.n++;heal(g,p.hpMax*MIAO330_HEAL);g.fx.push({kind:'rise',x:p.x,y:p.y-46,t:0.8,txt:'血↑'});}
+  if(M.n>=N)g.miao330=null;}}
+(function(){if(typeof updateZones!=='function')return;const prev=updateZones;updateZones=function(g,dt){const r=prev.apply(this,arguments);
+  try{if(miao330On(g))miao330Tick(g,dt);}catch(e){}return r;};})();
+
+
+var SEAL330=true;
+function seal330Sync(){if(!SEAL330||typeof document==='undefined'||!document.getElementById)return false;
+ const box=document.getElementById('luOpts'),sb=document.getElementById('luSeal');
+ if(!box||!box.classList||!box.classList.contains||!box.classList.contains('sealing'))return false;
+ const live=!!(sb&&sb.style&&sb.style.display!=='none'&&sb.classList&&sb.classList.contains&&sb.classList.contains('hot'));
+ if(live)return false;
+ box.classList.remove('sealing');if(sb&&sb.classList&&sb.classList.remove)sb.classList.remove('hot');return true;}
+(function(){if(typeof show!=='function')return;const prev=show;show=function(id){if(id==='levelup'){try{seal330Sync();}catch(e){}}return prev.apply(this,arguments);};})();
+
+
+
+
+
+
+
+
+
+
+
+var SY330=true;
+var SY330_ART='item_pingan';
+var SY330_LIFE=8;
+var SY330_BLINK=2;
+var SY330_FALL=0.3;
+var SY330_R=30;
+var SY330_DY=48;
+var SY330_X=176;
+var SY330_W=64;
+var SY330_BEAK_W=40;
+var SY330_TIP='平安符落地：撿起來護盾 +1';
+
+function sy330On(tr){return !!(SY330&&typeof v300==='function'&&v300()&&tr&&tr.v2&&!tr.qk&&tr.kind==='刀梯');}
+
+function sy330Mark(g,tr,P){const fresh=[];for(const e of g.enemies)if(e.tj&&!e.dead&&e.name==='煞影'&&e.sy330===undefined){e.sy330=0;fresh.push(e);}
+ if(!fresh.length)return null;const k=Math.max(0,tr.plats.indexOf(P));fresh.sort((a,b)=>a.x-b.x);
+ const c=fresh[(k%2===0)?0:fresh.length-1];c.sy330=1;return c;}
+
+function sy330Drop(g,tr,e){const P=tr.plats&&tr.plats[tr.prog];if(!P)return null;
+ const d={x:Math.max(tr.ox-SY330_X,Math.min(tr.ox+SY330_X,e.x)),y:P.y,x0:e.x,y0:e.y,t:0,life:SY330_LIFE};
+ (tr.sy330=tr.sy330||[]).push(d);
+ if(!tr.sy330Tip){tr.sy330Tip=true;try{toast(SY330_TIP);}catch(err){}}
+ return d;}
+function sy330Tick(g,tr,dt){const L=tr.sy330;if(!L||!L.length)return;const p=g.p;
+ for(const d of L){d.t+=dt;if(d.got||d.t<SY330_FALL)continue;
+  if(Math.abs(p.x-d.x)>p.r+SY330_R||Math.abs(p.y-d.y)>SY330_DY)continue;
+  if(tr.guide){d.got=true;g.texts.push({x:d.x,y:d.y-40,t:1,s:'平安符（練習不計）',c:'#FFE9B5'});continue;}
+  if((p.shields||0)>=shieldCap(g))continue;
+  d.got=true;p.shields=(p.shields||0)+1;tr.sy330Got=(tr.sy330Got||0)+1;t2Sfx('jie_step');
+  g.fx.push({kind:'shield',x:p.x,y:p.y,t:0.3});g.texts.push({x:p.x,y:p.y-48,t:1,s:'護盾 +1',c:'#9FE0FF'});}
+ tr.sy330=L.filter(d=>!d.got&&d.t<d.life);}
+
+function sy330Pose(d,now){const u=Math.max(0,Math.min(1,d.t/SY330_FALL)),s=1-(1-u)*(1-u);
+ const left=d.life-d.t;let a=1;if(left<SY330_BLINK)a=(Math.floor(now*8)%2)?0.35:1;
+ return {x:d.x0+(d.x-d.x0)*s,y:d.y0+(d.y-d.y0)*s,a:a,down:u>=1};}
+function sy330DrawDrop(g,d){const im=optSpr(SY330_ART);const q=sy330Pose(d,g.t);
+ if(!im){ctx.save();ctx.globalAlpha=q.a*FADE_MUL;ctx.fillStyle='#F4C65B';ctx.strokeStyle='#8A2E22';ctx.lineWidth=2;ctx.fillRect(q.x-9,q.y-26,18,28);ctx.strokeRect(q.x-9,q.y-26,18,28);ctx.restore();return;}
+ if(q.down){const pr=spr('fx_pulse_yang');if(pr)drawSpr(pr,q.x,q.y-10,SY330_W*1.9,false,(0.4+0.2*Math.sin(g.t*5))*q.a);artShadow(q.x,q.y+4,SY330_W*0.8,0.45*q.a);}
+ drawSprAnchor(im,q.x,q.y+(q.down?Math.sin(g.t*4)*2.5:0),SY330_W,0.5,0.86,q.a);}
+function sy330DrawBeak(g,e){const im=optSpr(SY330_ART);if(!im)return;
+ const vh=(typeof enemyVH==='function')?enemyVH(e):36;
+ drawSprAnchor(im,e.x+Math.sin(g.t*7+e.x)*1.5,e.y-vh*0.2,SY330_BEAK_W,0.5,0.1,1);}
+
+
+(function(){const S=(typeof T2!=='undefined')&&T2.刀梯;if(!S)return;const u0=S.update,k0=S.kill;
+ S.update=function(g,tr,dt){if(!sy330On(tr))return u0.apply(this,arguments);
+  const P=tr.plats&&tr.plats[tr.prog],had=!P||P.mob;
+  const r=u0.apply(this,arguments);
+  try{if(g.trial===tr){if(!had&&P.mob)sy330Mark(g,tr,P);sy330Tick(g,tr,dt);}}catch(err){}
+  return r;};
+ S.kill=function(g,tr,e){const r=k0?k0.apply(this,arguments):undefined;
+  try{if(sy330On(tr)&&e&&e.sy330===1){e.sy330=2;sy330Drop(g,tr,e);}}catch(err){}
+  return r;};})();
+
+(function(){if(typeof t2DrawHazards!=='function')return;const prev=t2DrawHazards;
+ t2DrawHazards=function(g,tr,queue,overlays){const r=prev.apply(this,arguments);
+  try{if(sy330On(tr)){
+   for(const d of (tr.sy330||[])){if(queue)queue.push({y:d.y,draw:()=>sy330DrawDrop(g,d)});else sy330DrawDrop(g,d);}
+   const B=g.enemies.filter(e=>e.sy330===1&&!e.dead);
+   if(B.length){if(overlays)overlays.push(()=>{for(const e of B)sy330DrawBeak(g,e);});else for(const e of B)sy330DrawBeak(g,e);}}}catch(err){}
+  return r;};})();
+var V330_SHAYING_READY=true;
+
+
+var TDY330=true;
+var TDY330_ADD=10;
+var TDY330_BEAST='tiandeng_yao',TDY330_STAGE='fucheng';
+function tdy330Add(g){try{return (TDY330&&typeof v300==='function'&&v300()&&g&&g.stage===TDY330_STAGE&&g.darkR>0&&Array.isArray(g.beasts)&&g.beasts.some(b=>b&&b.id===TDY330_BEAST))?(+TDY330_ADD||0):0;}catch(e){return 0;}}
+(function(){if(typeof drawExtOverlayW!=='function')return;const prev=drawExtOverlayW;drawExtOverlayW=function(g,S,p){const add=tdy330Add(g);if(!add)return prev.apply(this,arguments);
+  const r0=g.darkR;g.darkR=r0+add;try{return prev.apply(this,arguments);}finally{g.darkR=r0;}};})();
+
+
+var XUAN330=true;
+var XUAN330_COLOR='#1273C4';
+var XUAN330_W=3;
+var XUAN330_GLOW='rgba(18,115,196,.6)';
+function xuan330CssText(){const c=String(XUAN330_COLOR||'#1273C4'),w=Math.max(1,+XUAN330_W||3);
+ return 'button.opt.bk325-tab[aria-selected=true]{outline:'+w+'px solid '+c+';outline-offset:-'+w+'px;box-shadow:0 0 8px 1px '+String(XUAN330_GLOW||c)+'}';}
+function xuan330Sync(){try{if(typeof document==='undefined'||!document.getElementById||!document.head)return false;let st=document.getElementById('xuan330');
+  if(!XUAN330){if(st)st.remove();return false;}
+  if(!st){st=document.createElement('style');st.id='xuan330';document.head.appendChild(st);}const t=xuan330CssText();if(st.textContent!==t)st.textContent=t;return true;}catch(e){return false;}}
+(function(){if(typeof show!=='function')return;const prev=show;show=function(){try{xuan330Sync();}catch(e){}return prev.apply(this,arguments);};})();
+xuan330Sync();
 
 const KUNDAO_SKY = {
  "title_bg.webp": [
