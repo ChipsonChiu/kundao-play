@@ -370,6 +370,10 @@ body .layer .fu .opt325 .opt327-side>button{flex:none;width:auto;min-width:0;min
 #pickFate .st327-cur{background:#FBE3A6;color:#8B1E12}
 @media(min-width:561px){#pick.st327on #stageRow>button{flex:0 0 calc((100% - 18px)/4)}#pick.st327on #stageRow img.st{height:44px}}
 
+#pause .row.pz329{flex-wrap:nowrap;gap:6px}
+#pause .row.pz329>button{flex:1 1 auto;min-width:0;padding-left:6px;padding-right:6px}
+@media(max-width:380px){#pause .row.pz329{gap:4px}#pause .row.pz329>button{padding-left:3px;padding-right:3px}}
+
 
 .hd325{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:0 0 8px}
 .layer .fu .hd325>h2{flex:1 1 auto;min-width:0;margin:0}
@@ -909,7 +913,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327'];   
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328'];   
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -932,7 +936,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.328';
+const GAME_VERSION='v0.329';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -18082,6 +18086,11 @@ var OPT325=true;
 var OPT325_KEYS=true;
 var OPT325_GUARD=300;
 var OPT325_SKIP=/^(操作練習|五營兵馬|注法$|改注功法|注入 )|這一格注哪一門$/;
+
+
+
+var OPT329_ASK=true;
+var OPT329_ASK_RE=/^(操作練習|五營兵馬)/;
 const OPT325_BOX=[['levelup','luOpts'],['chest','chestOpts']];
 const OPT325_S={};
 
@@ -18090,7 +18099,7 @@ function opt325Real(){return typeof document!=='undefined'&&typeof MutationObser
 function opt325Cards(box){const L=[];for(const el of Array.from(box.children||[])){if(el.tagName==='BUTTON'&&el.classList.contains('opt')&&el.style.display!=='none')L.push(el);}return L;}
 function opt325Can(lid,cards){if(!OPT325||(typeof BK325!=='undefined'&&!BK325)||cards.length<2)return false;
  if(cards.some(c=>c.hasAttribute('data-h')||c.classList.contains('ouok194')||c.classList.contains('orok')))return false;
- if(lid==='levelup'){const h=document.getElementById('luTitle');if(h&&OPT325_SKIP.test(String(h.textContent||'').trim()))return false;}
+ if(lid==='levelup'){const h=document.getElementById('luTitle'),t=h?String(h.textContent||'').trim():'';if(h&&OPT325_SKIP.test(t)&&!(OPT329_ASK&&OPT329_ASK_RE.test(t)))return false;}
  return true;}
 
 function opt325Parts(card){const body=card.querySelector('.body')||card,b=body.querySelector('b');let ic=null;
@@ -18662,6 +18671,18 @@ function tal328Yao(g,src){if(!src||src.z328||!tal328On(g)||g.cls!=='jian')return
 (function(){if(typeof dealDamage!=='function')return;const prev=dealDamage;dealDamage=function(g,e,base,elem,src){
   try{if(e&&(e.cls==='妖'||e.cls==='妖王')){const k=tal328Yao(g,src);if(k>1){src.z328=1;src.vsYao=(src.vsYao||1)*k;}}}catch(er){}
   return prev.call(this,g,e,base,elem,src);};})();
+
+
+var PAUSE329=true;
+function pause329Fit(){if(typeof document==='undefined'||!document.getElementById)return false;
+ const zb=document.getElementById('btnZoomP'),res=document.getElementById('btnResume'),row=res&&res.parentNode,box=document.getElementById('pauseStatus');
+ if(!row||!row.classList||!row.insertBefore)return false;
+ if(!zb||!PAUSE329){row.classList.remove('pz329');
+  if(zb&&zb.parentNode===row&&box&&box.appendChild){const r=document.createElement('div');r.className='row';r.appendChild(zb);box.appendChild(r);}
+  return false;}
+ if(zb.parentNode!==row){const old=zb.parentNode;row.insertBefore(zb,res);if(old&&old!==row&&old.parentNode&&old.removeChild&&!(old.children&&old.children.length))old.parentNode.removeChild(old);}
+ const on=!(zb.style&&zb.style.display==='none');row.classList.toggle('pz329',on);return on;}
+(function(){if(typeof openPause!=='function')return;const prev=openPause;openPause=function(g,why){const r=prev.apply(this,arguments);try{pause329Fit();}catch(e){}return r;};})();
 
 const KUNDAO_SKY = {
  "title_bg.webp": [
