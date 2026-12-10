@@ -915,7 +915,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331','v0.332','v0.333','v0.334'];            
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331','v0.332','v0.333','v0.334','v0.335'];               
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -938,7 +938,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.335';
+const GAME_VERSION='v0.336';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -20089,6 +20089,103 @@ function gl335HTML(){const L=gl334List(),S=gl334Saved(),busy=(typeof xw300Busy==
   '.dstrip.gl335 button.gl335-c:disabled:not(.lit){opacity:.45}.dstrip.gl335 button.gl335-c.lit{opacity:1}'+
   '.dstrip.gl335 img.gl335-lamp{position:absolute;top:-2px;right:0;width:15px;height:31px;object-fit:contain}';
  (document.head.appendChild?document.head.appendChild(st):null);}catch(e){}})();
+
+
+
+
+
+
+
+
+
+
+
+
+var WZ336=true;
+function wz336On(){try{return !!(WZ336&&typeof v300==='function'&&v300());}catch(e){return false;}}
+function wz336Rep(s,rules){if(typeof s!=='string')return s;let t=s;for(const r of rules)t=t.replace(r[0],r[1]);return t;}
+
+function wz336Prop(o,k,fn){try{if(!o||typeof o!=='object')return false;const d=Object.getOwnPropertyDescriptor(o,k);if(!d||d.get||d.set||!d.configurable)return false;let raw=d.value;
+  Object.defineProperty(o,k,{configurable:true,enumerable:d.enumerable,get:function(){return wz336On()?fn(raw):raw;},set:function(v){raw=v;}});return true;}catch(e){return false;}}
+
+
+var WZ336_HOW=[[/第 7、12、15 級/g,'第 6、11、15 級'],[/另一側降駕、技能、庇佑/g,'另一側降駕、技能'],[/空白鍵技能，Q 庇佑，E 降駕/g,'空白鍵技能，E 降駕'],[/過關、放棄各補一次/g,'過關、放棄選籤各補一次']];
+function wz336HowText(s){return wz336On()?wz336Rep(s,WZ336_HOW):s;}
+function wz336How(){try{if(typeof document==='undefined'||!document.querySelectorAll)return;
+  for(const p of document.querySelectorAll('#how .fu p'))for(const s of (p.querySelectorAll?p.querySelectorAll('span.hl'):[]))wz300Swap(s,WZ336_HOW);}catch(e){}}
+(function(){if(typeof howSync!=='function')return;const prev=howSync;howSync=function(){const r=prev.apply(this,arguments);if(wz336On())wz336How();return r;};})();
+
+
+var WZ336_ACHV={shouyao:[[/^收服第一隻中首領$/,'收伏第一隻中首領']],fuyao:[[/^累計收服五隻中首領$/,'累計收伏五隻中首領']],shanxin:[[/^功德迴向合計添到五炷$/,'添香油添到五次']]};
+(function(){const seen=[];const L=[].concat(typeof ACHV!=='undefined'?ACHV:[],typeof ACHV213!=='undefined'?ACHV213:[]);
+ for(const a of L){if(!a||seen.indexOf(a)>=0||!WZ336_ACHV[a.id])continue;seen.push(a);const R=WZ336_ACHV[a.id];wz336Prop(a,'d',function(s){return wz336Rep(s,R);});}})();
+(function(){if(typeof achvGap!=='function')return;const prev=achvGap;achvGap=function(a){const r=prev.apply(this,arguments);
+  try{if(wz336On()&&a&&Array.isArray(r)&&typeof r[1]==='string'){if(a.id==='shanxin')return [r[0],r[1].replace(/^已添 (\d+)\/5 炷$/,'已添 $1/5 次')].concat(r.slice(2));
+    if(a.id==='fuyao')return [r[0],r[1].replace(/^已收服 /,'已收伏 ')].concat(r.slice(2));}}catch(e){}return r;};})();
+
+
+var WZ336_AMH=[[/一行剋另一行：對首領的傷害 /g,'一行剋另一行：對首領與中首領的傷害 '],[/<b>它剋中央<\/b><small>對首領的傷害 /g,'<b>它剋中央</b><small>對首領與中首領的傷害 '],
+ [/土 氣血上限/g,'土 血量上限'],[/回氣血上限的 /g,'回血量上限的 ']];
+(function(){if(typeof am300HelpHTML!=='function')return;const prev=am300HelpHTML;am300HelpHTML=function(){const h=prev.apply(this,arguments);return wz336On()?wz336Rep(h,WZ336_AMH):h;};})();
+
+
+(function(){if(typeof MP334_INFO==='undefined')return;
+ wz336Prop(MP334_INFO['偏殿'],1,function(s){return s==='每一世由一間陰廟駐守，下一世得到它的加持。'?'每一世由一間陰廟駐守；借了陰兵，下一世才帶它的加持。':s;});
+ wz336Prop(MP334_INFO['添香油'],1,function(s){return s==='添香油每世加傷害與氣血，結算頁也能添。'?'添香油每世加傷害與血量上限，結算頁也能添。':s;});})();
+(function(){if(typeof ty334Short!=='function')return;const prev=ty334Short;ty334Short=function(){const s=prev.apply(this,arguments);return wz336On()?wz336Rep(s,[[/、氣血 \+/,'、血量上限 +']]):s;};})();
+(function(){if(typeof ty334Fx!=='function')return;const prev=ty334Fx;ty334Fx=function(){const s=prev.apply(this,arguments);return wz336On()?wz336Rep(s,[[/、氣血上限 \+/,'、血量上限 +']]):s;};})();
+
+
+var WZ336_DESC=[[/^開局即煉氣二層$/,'開局就是第 2 級'],[/^從煉氣三層開局，祈天增加 1 次。$/,'從第 3 級開局，祈天增加 1 次。'],[/：下一局對殺死你的屬性多一成抗性/,'：下一世對殺死你的屬性多一成抗性']];
+(function(){if(typeof dx213Desc!=='function')return;const prev=dx213Desc;dx213Desc=function(){const s=prev.apply(this,arguments);return wz336On()?wz336Rep(s,WZ336_DESC):s;};})();
+
+
+var WZ336_OU=[[/副法寶/g,'副法器'],[/接這一手的重、階、紋，功法重練；/g,'接這一手的重與階，功法重練；']];
+(function(){if(typeof ouDiaoList!=='function')return;const prev=ouDiaoList;ouDiaoList=function(g){const L=prev.apply(this,arguments);
+  try{if(wz336On()&&Array.isArray(L))for(const o of L){if(!o||(o.kind!=='ousub'&&o.kind!=='ouhuando'))continue;if(typeof o.title==='string')o.title=wz336Rep(o.title,WZ336_OU);if(typeof o.sub==='string')o.sub=wz336Rep(o.sub,WZ336_OU);}}catch(e){}return L;};})();
+(function(){if(typeof ouDiaoCard!=='function')return;const prev=ouDiaoCard;ouDiaoCard=function(g){const c=prev.apply(this,arguments);
+  try{if(wz336On()&&c&&typeof c==='object'){if(typeof c.title==='string')c.title=wz336Rep(c.title,WZ336_OU);if(typeof c.sub==='string')c.sub=wz336Rep(c.sub,WZ336_OU);}}catch(e){}return c;};})();
+(function(){if(typeof ouMenuText190!=='function')return;const prev=ouMenuText190;ouMenuText190=function(g){const r=prev.apply(this,arguments);
+  try{if(wz336On()&&typeof document!=='undefined'&&document.getElementById){const t=document.getElementById('luTitle');if(t&&t.textContent==='換偶／副法寶交換')t.textContent='換偶／副法器交換';}}catch(e){}return r;};})();
+(function(){if(typeof ouApply190!=='function')return;const prev=ouApply190;ouApply190=function(g,o){if(!wz336On()||!o||o.kind!=='ousub'||typeof toast!=='function')return prev.apply(this,arguments);
+  const t0=toast;toast=function(t){const a=Array.prototype.slice.call(arguments);if(typeof t==='string')a[0]=t.replace(/^副法寶交換：/,'副法器交換：');return t0.apply(this,a);};
+  try{return prev.apply(this,arguments);}finally{toast=t0;}};})();
+(function(){if(typeof classPlay!=='function')return;const prev=classPlay;classPlay=function(cls){const s=prev.apply(this,arguments);return (wz336On()&&cls==='oushi')?wz336Rep(s,[[/那一套法寶歇/,'那一套法器歇']]):s;};})();
+
+
+var WZ336_SUM=[[/主副法寶/g,'主副法器'],[/主法寶/g,'主法器'],[/副法寶/g,'副法器'],[/兩尊偶的法寶/g,'兩尊偶的法器'],[/^等級回 1 級，法寶回一重；/,'等級回 1 級，法器回一重；']];
+function wz336Settle(g){try{if(!wz336On()||!g||!g.settle||typeof document==='undefined'||!document.getElementById)return;
+  const s=document.getElementById('settleSum');if(s&&typeof s.textContent==='string'){const t=wz336Rep(s.textContent,WZ336_SUM);if(t!==s.textContent)s.textContent=t;}
+  const h=document.getElementById('h197');if(h)wz300Swap(h,[[/主法寶：/g,'主法器：']]);
+  if(document.querySelectorAll)for(const m of document.querySelectorAll('#settle .mt194'))wz300Swap(m,[[/^副法寶散去/,'副法器散去']]);}catch(e){}}
+(function(){if(typeof renderSettle!=='function')return;const prev=renderSettle;renderSettle=function(g){const r=prev.apply(this,arguments);wz336Settle(g);return r;};})();
+
+
+(function(){if(typeof ui193Nil!=='function')return;const prev=ui193Nil;ui193Nil=function(kind,title){if(wz336On()&&title==='空的法寶格')title='空的法器格';return prev.call(this,kind,title);};})();
+
+
+(function(){try{const o=ORACLES.find(function(x){return x&&x.id==='fate_stab';});if(!o||typeof o.r!=='function')return;const r0=o.r;
+  o.r=function(){const s=r0.apply(this,arguments);return (wz336On()&&s==='法寶的五行或陰陽與這一世命宮相同，傷害較高。')?'主法器的五行與這一世命宮相同，傷害較高。':s;};}catch(e){}})();
+
+
+(function(){for(const T of [typeof BL300_FX!=='undefined'?BL300_FX:null,typeof PACT_FX!=='undefined'?PACT_FX:null]){if(!T)continue;
+  for(const k of Object.keys(T))if(typeof T[k]==='string'&&T[k].indexOf('最大血量')>=0)wz336Prop(T,k,function(s){return wz336Rep(s,[[/最大血量/g,'血量上限']]);});}})();
+
+
+var WZ336_QUIT=['放棄這局','放棄這一世'];
+function wz336Quit(){try{if(typeof document==='undefined'||!document.getElementById)return;const b=document.getElementById('btnQuit');if(!b)return;const on=wz336On(),t=b.textContent;
+  if(on&&t===WZ336_QUIT[0])b.textContent=WZ336_QUIT[1];else if(!on&&t===WZ336_QUIT[1])b.textContent=WZ336_QUIT[0];}catch(e){}}
+(function(){if(typeof show!=='function')return;const prev=show;show=function(id){const r=prev.apply(this,arguments);if(id==='pause')wz336Quit();return r;};})();
+var WZ336_GQ=['確定放棄這一局嗎？','確定放棄這一世嗎？'];
+(function(){if(typeof gq302Ask!=='function')return;const prev=gq302Ask;gq302Ask=function(){try{const on=wz336On();if(on&&GQ302_H===WZ336_GQ[0])GQ302_H=WZ336_GQ[1];else if(!on&&GQ302_H===WZ336_GQ[1])GQ302_H=WZ336_GQ[0];}catch(e){}
+  return prev.apply(this,arguments);};})();
+function wz336Death(){try{if(!wz336On()||typeof document==='undefined'||!document.getElementById)return;const box=document.getElementById('deathBody');if(!box||!box.querySelectorAll)return;
+  for(const p of box.querySelectorAll('p.small'))wz300Swap(p,[[/^本局籤號 /,'本世籤號 ']]);}catch(e){}}
+(function(){if(typeof endRun!=='function')return;const prev=endRun;endRun=function(){const r=prev.apply(this,arguments);wz336Death();return r;};})();
+
+
+try{howSync();}catch(e){}
+var WZ336_READY=true;
 
 const KUNDAO_SKY = {
  "title_bg.webp": [
