@@ -908,7 +908,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331','v0.332','v0.333','v0.334','v0.335','v0.336','v0.337','v0.338','v0.339'];                     
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331','v0.332','v0.333','v0.334','v0.335','v0.336','v0.337','v0.338','v0.339','v0.340'];                     
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -931,7 +931,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.340';
+const GAME_VERSION='v0.341';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -11165,14 +11165,17 @@ var MORE_V210=true;
 var MORE210_CAP=[1.15,1.2,1.2,1.2,1.2,1.2,1.2];
 var MORE210_MAX=240;
 var HARD_V210=true;
-var MOB210_HP=[1,1,1,1,1,1,1];
-var MOB210_DMG=[1,1.1,1.1,1.1,1.1,1.1,1.1];
-var EL210_HP=[1,1.1,1.1,1.1,1.1,1.1,1.1];
-var EL210_DMG=[1,1.05,1.05,1.05,1.05,1.05,1.05];
-var MB210_HP=[1,1.1,1.1,1.1,1.1,1.1,1.1];
-var MB210_DMG=[1,1.05,1.05,1.05,1.05,1.05,1.05];
-var BOSS210_HP=[1,1.1,1.1,1.1,1.1,1.1,1.1];
-var BOSS210_DMG=[1,1.05,1.05,1.05,1.05,1.05,1.05];
+
+
+
+var MOB210_HP=[1,1.1,1.15,1.35,1.5,1.65,1.8];
+var MOB210_DMG=[1,1.5,1.8,3.5,5.5,7,8];
+var EL210_HP=[1,1.2,1.3,1.7,2,2.3,2.6];
+var EL210_DMG=[1,1.5,1.8,3.5,5.5,7,8];
+var MB210_HP=[1,1.2,1.3,1.7,2,2.3,2.6];
+var MB210_DMG=[1,1.5,1.8,3.5,5.5,7,8];
+var BOSS210_HP=[1,1.2,1.3,1.7,2,2.3,2.6];
+var BOSS210_DMG=[1,1.5,1.8,3.5,5.5,7,8];
 var HB210_HP=1.5;
 var HB210_DMG=1;
 var H210={elite:false};
@@ -11208,8 +11211,8 @@ function hard210Reap(g){try{return !g.reaper&&typeof reapAt==='function'&&sT(g)>
 var GD_V210=true;
 var GD210_STEP=0.05;
 var GD210_MAX=20;
-var GD210_COST0=300;
-var GD210_COST_ADD=200;
+var GD210_COST0=260;
+var GD210_COST_ADD=170;
 var GD210_NAME='功德迴向';
 function gd210Lv(){try{const s=SAVE&&SAVE.gd210;const n=s?Math.floor(+s.atk||0):0;return Math.max(0,Math.min(GD210_MAX,n));}catch(e){return 0;}}
 function gd210Cost(n){return Math.round(GD210_COST0+GD210_COST_ADD*n);}
@@ -11428,7 +11431,7 @@ var LAMP_V212=true;
 var GDEASY_V212=true;
 var GUYUAN_V212=true;
 var FLOOR_V212=true;
-var GD212_EARLY=[20,40,70,110,160,300,500,800,1200,1700];
+var GD212_EARLY=[15,35,60,95,140,260,420,680,1000,1450];
 var FLOOR212_PORT=858;
 var XH212_FLOOR={port:858,land:988};
 var XH212_FLOOR_GAP=6,XH212_BOTTOM_GAP=6,XH212_COL_MIN=84;
@@ -12373,13 +12376,15 @@ mb300Apply(true);V300_SYNC.push(mb300Apply);
 
 
 var GD300_CAPTURE=50;
-var GD300_KILL=500;
-var GD300_REGUA=5000,GD300_SWAP=3000;
+
+
+var GD300_KILL=100;
+var GD300_REGUA=2000,GD300_SWAP=1000;
 var GD300_RUB={R:10000,S:15000,SR:25000,SSR:50000},RUB300_USES=3;
-var GD300_PTS=[[6,120],[15,240],[24,480],[30,800]];
-var GD300_CARDS=[300,700,1400,2600],CARDS300_BASE=2;
+var GD300_PTS=[[6,100],[15,200],[24,410],[30,680]];
+var GD300_CARDS=[260,600,1200,2200],CARDS300_BASE=2;
 var GD300_WSLOT=[3000],GD300_FSLOT=[1500,4000];
-var GD300_LINE=5000,FRAG300_NEED=4;
+var GD300_LINE=4250,FRAG300_NEED=4;
 var GD300_ELEM=300;
 var GD300_TEMPLE={pray:20,yinbing:80,refate:60,light:120};
 var GD300_CONV={dao:200,soul:20};
@@ -14531,7 +14536,7 @@ var AM307_CSS=
 var SUM300_KIND={fu:'fushi',jian:'jianling',yao:'yaojing',songjiang:'fahun',jitong:'jizuo',oushi:'shenou'};
 var SUM300_CN={fu:'符使',jian:'劍靈',yao:'藥精',songjiang:'法魂',jitong:'乩座',oushi:'神偶'};
 var SUM300_LV=['粗胚','精雕','開面','漆線','安金','開光'];
-var SUM300_COST=[[10000,1,5],[20000,2,1],[30000,2,2],[40000,2,3],[50000,2,5]];
+var SUM300_COST=[[3900,1,5],[8000,2,1],[11500,2,2],[15500,2,3],[19500,2,5]];
 var SUM300_CD={fu:1.1,jian:0.7,yao:1.4,songjiang:1.6,jitong:1.3,oushi:0.8};
 var SUM300_K={fu:0.8,jian:0.45,yao:0.7,songjiang:0.6,jitong:1.1,oushi:0.7};
 var SUM300_RANGE={fu:300,jian:150,yao:280,songjiang:130,jitong:190,oushi:260};
@@ -14544,7 +14549,7 @@ var SUM318_K=0.58;
 var SUM300_HALO_W=52,SUM300_HALO_UP=0.06,SUM300_BASE_W=44;
 var SUM300_OU_HOME=[72,-18],SUM300_OU_V=210,SUM300_OU_REACH=70;
 var SUM300_SHOT_V=340,SUM300_LOB_T=0.45,SUM300_DASH_T=0.14,SUM300_BACK_T=0.2;
-var SUM300_HARD_HP=1.3,SUM300_HARD_DMG=1.3;
+var SUM300_HARD_HP=1.8,SUM300_HARD_DMG=1.8;
 var GX300_SOLDIER_N=4,GX300_SOLDIER_T=10,GX300_SOLDIER_V=150,GX300_SOLDIER_CD=0.8;
 var SM300_ERRS=[];
 function gx300Err(e){try{if(SM300_ERRS.length<20)SM300_ERRS.push(String(e&&e.stack||e).slice(0,300));}catch(_){}}
@@ -18862,7 +18867,7 @@ function by334Hide(){try{const bb=(typeof document!=='undefined'&&document.getEl
 
 
 var GL334=true;
-var GL334_COST=30;
+var GL334_COST=50;
 var GL334_W=2;
 var GL334_P=0.3;
 var GL334_AMP=1.5;
@@ -18946,8 +18951,8 @@ function hj334K(s,k0,k1){if(k0===undefined)k0=HE208_K[0];if(k1===undefined)k1=HE
 
 
 var JM334=true;
-var JM334_QIAN=20;
-var JM334_RUB=[10000,15000,25000,50000];
+var JM334_QIAN=30;
+var JM334_RUB=[2000,3000,5000,8000];
 (function(){if(!JM334)return;try{if(typeof GD300_TEMPLE!=='undefined'&&GD300_TEMPLE)GD300_TEMPLE.pray=JM334_QIAN;}catch(e){}
  try{if(typeof GD300_RUB!=='undefined'&&GD300_RUB){const K=['R','S','SR','SSR'];for(let i=0;i<K.length;i++){const v=JM334_RUB[i];if(v>0)GD300_RUB[K[i]]=v;}}}catch(e){}})();
 
@@ -18967,9 +18972,9 @@ var JM334_RUB=[10000,15000,25000,50000];
 var JL334=true;
 var JL334_MAX=3;
 var JL334_LU=[1,2,3];
-var JL334_LU_GD=[1000,3000,6000];
+var JL334_LU_GD=[850,2550,5000];
 var JL334_FRAG=[2,4,6];
-var JL334_GD=[300,800,2000];
+var JL334_GD=[260,680,1700];
 var JL334_RATE=[[0.7],[0.85,0.6],[1,0.8,0.5]];
 var JL334_FAIL_BACK=1;
 var JL334_MELT=1;
@@ -19050,7 +19055,7 @@ function jl334HTML(){if(!jl334On())return '';const L=jl334Lu(),N=jl334LuNeed(),b
 var JG334=true;
 var JG334_FATE_P=0.3;
 var JG334_FATE_FIRST=false;
-var JG334_COST=200;
+var JG334_COST=170;
 var JG334_P=0.15;
 var JG334_NEED_FENG=3,JG334_NEED_AN=3,JG334_NEED_BING=5,JG334_NEED_GUANG=5,JG334_NEED_LEI=7;
 var JG334_NEED={feng:JG334_NEED_FENG,an:JG334_NEED_AN,bing:JG334_NEED_BING,guang:JG334_NEED_GUANG,lei:JG334_NEED_LEI};
@@ -19185,7 +19190,7 @@ function mp334Temple(){v300Ready();const box=$('templeOpts');box.innerHTML='';SA
 
 
 var PD334=true;
-var PD334_COST=80;
+var PD334_COST=100;
 var PD334_GIRL=0.2;
 var PD334_GHOST=0.2;
 var PD334_HUYE_DMG=1.5;
@@ -20042,6 +20047,27 @@ function yx340Path(g){if(!yx340On(g))return null;const tr=g.trial,w=tr.w,p=g.p;
  }finally{ctx.restore();}};})();
 
 (function(){try{if(YX340&&typeof QK3==='object'&&QK3&&QK3.sword)QK3.sword.tip=YX340_TIP;}catch(e){}})();
+
+
+
+
+
+
+
+var ND341=true;
+var ND341_CLS=['jian','fu','yao','songjiang','jitong','oushi'];
+var ND341_TAKE=[0.68,0.9,1.1,1,0.6,0.6];
+var ND341_DEAL=[1.28,1.05,1,1,1.4,1.45];
+var ND341_TAKE2=[1.05,1,0.78,1.4,0.38,0.48];
+var ND341_DEAL2=[0.95,0.88,1.32,0.82,1.85,1.72];
+function nd341I(g){return g?ND341_CLS.indexOf(g.cls):-1;}
+function nd341On(g){return !!(ND341&&g&&g.p&&!g.trial&&!g.tut);}
+function nd341Late(g){try{return (typeof n197==='function'?n197(g):1)>1;}catch(e){return false;}}
+function nd341K(arr,g){if(!nd341On(g))return 1;const i=nd341I(g);const v=i>=0&&Array.isArray(arr)?+arr[i]:1;return v>0?v:1;}
+(function(){if(typeof hurtPlayer!=='function')return;const prev=hurtPlayer;hurtPlayer=function(g,amt,elem,who){
+  const a=Array.prototype.slice.call(arguments),k=nd341K(nd341Late(g)?ND341_TAKE2:ND341_TAKE,g);if(k!==1&&typeof amt==='number')a[1]=amt*k;return prev.apply(this,a);};})();
+(function(){if(typeof dealDamage!=='function')return;const prev=dealDamage;dealDamage=function(g,e,base,elem,src){
+  const a=Array.prototype.slice.call(arguments);if(e&&!e.qk){const k=nd341K(nd341Late(g)?ND341_DEAL2:ND341_DEAL,g);if(k!==1&&typeof base==='number')a[2]=base*k;}return prev.apply(this,a);};})();
 
 const KUNDAO_SKY = {
  "title_bg.webp": [
