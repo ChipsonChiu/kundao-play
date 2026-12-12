@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = 'v0.343', BUILD = '46c147dbf92e489f7326227ad369fb83aad557a11afa3aff1eabf3ae701ae117';
+const VERSION = 'v0.344', BUILD = '047f4a56101648a9f4a68b684a485a968365b1184f83139eb86ceace95b5c08d';
 const PREFIX = 'kundao-shell-';
 const SCOPE = self.registration.scope;
 const MEDIA_BUILD = '31af0f6e2981cfbf5bb8b3587b642a4917c52a95eca5df5994eddebeebb739f3';
