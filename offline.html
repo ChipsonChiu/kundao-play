@@ -20522,13 +20522,17 @@ const QK344Game=(function(){
    }
    case 'mirror':{
     const k=s.k=n<=2?1:n<=4?2:3;
-    const gap=Math.min(126,Math.max(70,r*.64));
+    const gap=n>=5?82:Math.min(126,Math.max(70,r*.64));
     for(let j=0;j<=k;j++){
      const u=gap*(j-k/2)+(k===1?-28:j===1&&k===3?-6:0);
-     add('m'+j,u,64+(j%2?12:0),j===k?'ghost':'glass');
+     add('m'+j,u+(n>=5?42:0),(n>=5?18:64)+(j%2?12:0),j===k?'ghost':'glass');
     }
-    if(n>=5)add('branch',-gap*.5, -62,'spare');
-    if(n===7)add('branch2',gap*.5,-83,'spare');
+    if(n>=5){
+
+     add('branch',-194,18,'spare');
+     add('branch2',-76,-114,'spare');
+     if(n>=6)add('branch3',-76,150,'spare');
+    }
     break;
    }
    case 'seal':
@@ -20548,7 +20552,11 @@ const QK344Game=(function(){
     add('wick',98,0,'pin');s.papers.push(pt(s,98+off,0));
     if(n>=6)s.papers.push(pt(s,98+off*.72,side*off*.6));
     add('block',-32,side*(n===2?36:21),'spare');
-    if(n>=5)add('cross',27,-65,'spare');break;
+    if(n>=5){
+     add('cross',27,-65,'spare');
+     add('rear',199,0,'spare');
+     if(n>=6)for(const h of [-1,1])add('guard'+h,112,h*114,'spare');
+    }break;
    }
    case 'biao':
     add('runner',102,0,'flag');if(n>=3)add('extra',10,side*77,'spare');
@@ -20565,7 +20573,11 @@ const QK344Game=(function(){
     add('back',u+dx,side*y*gap,'chase');
     if(n===7)add('other',u+dx-34,side*y*gap,'chase');
     if(n===3)add('other',u+dx,-side*y*gap,'chase');
-    if(n>=5&&n!==7)add('extra',-105,-65,'spare');break;
+    if(n>=5&&n!==7)add('extra',-105,-65,'spare');
+    if(n>=5&&s.id==='gourd'){
+     add('rear',208,0,'spare');
+     add('bank',u,-side*146,'spare');
+    }break;
    }
   }
   s.clock=tr.w.cd=Math.max(tr.w.cd||0,i?.85:1.25);
@@ -20750,7 +20762,7 @@ const QK344Game=(function(){
     if(!h){
      if(g.projs.some(q=>q.kind==='bomb'&&q.art344&&!q.art344.landed))move(e,p,dt*(n>=4?36:22));
      else move(e,pt(s,e.u344,n>=4?osc*26:0),dt*68);
-    }else move(e,p,dt*(n>=4?73:64)*(e.slow>0?.8:1));
+    }else move(e,p,dt*(n>=5&&dist(p,h.z)>108?Math.max(100,h.z.r+42):n>=4?73:64)*(e.slow>0?.8:1));
     if(D.cross)shift(D.cross,50*osc,0);
     if(dist(p,e)<p.r+e.r+3&&tr.graceT<=0){qkStrike(g,tr,e);shift(e,0,0);s.partial=null;break;}
     if(h){
