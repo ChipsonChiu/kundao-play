@@ -908,7 +908,7 @@ const RUN_RESUME=true;
 function runKey(){return saveKey()+'_run';}
 function runClear(){lsDel(runKey());lsDel(runLeftKey());lsDel(saveKey()+'_soul_run');}      
 
-const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331','v0.332','v0.333','v0.334','v0.335','v0.336','v0.337','v0.338','v0.339','v0.340','v0.341'];                     
+const RUN_COMPAT=['v0.307','v0.308','v0.309','v0.310','v0.311','v0.312','v0.313','v0.314','v0.315','v0.316','v0.317','v0.318','v0.319','v0.320','v0.321','v0.322','v0.323','v0.324','v0.325','v0.326','v0.327','v0.328','v0.329','v0.330','v0.331','v0.332','v0.333','v0.334','v0.335','v0.336','v0.337','v0.338','v0.339','v0.340','v0.341','v0.342'];                     
 function runVersionCompatible(version){
  return version===GAME_VERSION||RUN_COMPAT.indexOf(version)>=0;
 }
@@ -931,7 +931,7 @@ function lifeTempleOpen(s){return !!(s.ledger.oldTemple||completedLives(s)>0);}
 function lifeRules(){return typeof v300==='function'&&v300();}
 function profileSummary(id){try{const s=lsGet('kundao_v1_'+id);if(!s)return '尚未開局';const o=JSON.parse(s);if(!o||typeof o!=='object')return '存檔無法讀取';const L=sObj(o.ledger)||{};const runs=sInt(L.runs),wins=sInt(L.wins);const rev=!RELEASE_RULES||o.innateRevealed===true||innateLifeThreshold(o);const inn=(typeof o.innate==='string'&&INNATE[o.innate]&&rev)?INNATE[o.innate].name:'';const f=sFate(o.fate);return (inn?'命格 '+inn+'・':'')+(f?'命宮 '+fateTextFull(f)+'・':'')+(lifeRules()?lifeSummary(o):('累世 '+runs+' 局・通關 '+wins))+'・'+dxU((typeof dx215BalOf==='function')?dx215BalOf(o):dxYearsOf(o));}catch(e){return '存檔無法讀取';}}
 loadProfiles();
-const GAME_VERSION='v0.342';
+const GAME_VERSION='v0.343';
 const SAVE_SCHEMA=1;
 function defaultSave(){return {v:1,schemaVersion:1,contentVersion:'phase2-'+GAME_VERSION,rev:0,settings:{amode:false,hand:'right'},stages:{},dajing:0,roots:{flags:{},awakened:{}},daoxing:{points:0,nodes:[]},deities:{zhongtan:{level:0,xp:0,flags:[],wishes:[],dreamsSeen:[]}},lastDeath:null,ledger:{runs:0,deaths:0,wins:0,kills:0,captures:0},best:{time:0,level:0},cur:{xianghuo:0,gongde:0}};}
 let SAVE=defaultSave();
@@ -2048,7 +2048,7 @@ function openChest(g){MODE='menu';const box=$('chestOpts');box.innerHTML='';cons
  show('chest');}
 
 function endRunCore(g){MODE='dead';const L=g.ledger;const t=Math.floor(g.t);const win=g.win;
- let pts=0;if(win)pts=2;else if(g.t>=120||g.p.lvl>=5)pts=1;
+ let pts=0;if(win)pts=2;else if((g.t>=120||g.p.lvl>=5)&&!shortQuit343(g))pts=1;
  SAVE.daoxing.points+=pts;SAVE.lastOutcome=win?'win':'death';SAVE.stages=SAVE.stages||{};const stg=SAVE.stages[g.stage]=SAVE.stages[g.stage]||{wins:0,runs:0};stg.runs++;if(win){stg.wins++;SAVE.dajing=Math.max(SAVE.dajing||0,Math.min(6,(STAGES[g.stage]||STAGES.yingge).idx+1));}if(win){SAVE.ledger.wins++;SAVE.cur.xianghuo+=Math.round(50*(1+nyFx(g,'xianghuo')));}else SAVE.ledger.deaths++;
  SAVE.cur.gongde+=Math.floor(L.kills/10);
  SAVE.best.time=Math.max(SAVE.best.time,t);SAVE.best.level=Math.max(SAVE.best.level,g.p.lvl);
@@ -2062,7 +2062,7 @@ function endRunCore(g){MODE='dead';const L=g.ledger;const t=Math.floor(g.t);cons
  $('deathTitle').textContent=win?((g.rush?((g.rush.title||'連戰')+'圓滿'):bossEndText(g))+'：通關結算'):'冥府結算';
  const rows=[['存活時間',Math.floor(t/60)+' 分 '+(t%60)+' 秒'],['最高境界','第 '+L.maxLevel+' 級・'+realmName(g)+'（突破 '+g.realm+' 次）'],['擊殺',L.kills],['收妖',L.captures+'（失敗 '+L.captureFails+'）'],['妖王',L.kingsKilled+' 擊殺 / '+L.kingsCaught+' 收伏'],['殺鬼',L.ghostKills],['考驗',L.trialsPassed+' 過 / '+L.trialsFailed+' 敗'],['承受傷害',Math.round(L.damageTaken)],['降駕',L.godUsed+' 次'],['祈天',(L.prayers||0)+' 次']];if(g.resumes>0)rows.push(['續行',g.resumes+' 次']);if(L.tianren>0)rows.push(['天人合一',L.tianren+' 次']);{const pr=(typeof pactEndRow==='function')?pactEndRow(g):null;if(pr)rows.push(pr);}      
  let h=(win?'<p>你一路繞行的那座巨物，正是「'+(STAGES[g.stage]||STAGES.yingge).landmark+'」。香火 +50，'+dxG(2)+'。</p>':'<p>牛頭馬面押你到冥府，判官翻開功過格：'+(g.killedBy?'死於'+g.killedBy:'')+'。</p>')+'<table class="t">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
- h+=(g.innateJustRevealed?'<p>命格顯現：'+INNATE[SAVE.innate].name+((typeof v300==='function'&&v300())?'':'　'+INNATE[SAVE.innate].eff)+'</p>':'')   +'<p>'+dxG(pts)+(pts===0?'（活過 2 分鐘或升到第 5 級才有）':'')+'，現有 '+dxNow()+' '+dxUnit()+'。'+(dream?'<br>'+dream:'')+(!win&&hasNode('canhun')&&g.killedElem?'<br>回魂：下一局對'+g.killedElem+'屬性多一成抗性。':'')+'</p>';
+ h+=(g.innateJustRevealed?'<p>命格顯現：'+INNATE[SAVE.innate].name+((typeof v300==='function'&&v300())?'':'　'+INNATE[SAVE.innate].eff)+'</p>':'')   +'<p>'+dxG(pts)+(shortQuit343(g)?'（首關未滿一分鐘放棄，不發結算獎勵）':pts===0?'（活過 2 分鐘或升到第 5 級才有）':'')+'，現有 '+dxNow()+' '+dxUnit()+'。'+(dream?'<br>'+dream:'')+(!win&&hasNode('canhun')&&g.killedElem?'<br>回魂：下一局對'+g.killedElem+'屬性多一成抗性。':'')+'</p>';
  h+=dxText213()?('<p class="small">'+gdShow(SAVE.cur.gongde)+'　香火 '+SAVE.cur.xianghuo+'</p>'):('<p class="small">香火 '+SAVE.cur.xianghuo+'　'+gdShow(SAVE.cur.gongde)+'</p>');   
  h+='<p class="small">本局籤號 '+g.seed+'</p>';   window.KUNDAO_LASTLOG=g.log;if(devHash('#verify')||SAVE.settings.amode){try{console.log('KUNDAO run log',JSON.stringify(g.log));}catch(e){}}
  $('deathBody').innerHTML=h;show('death');}
@@ -2597,7 +2597,7 @@ function render(g){const p=g.p;cam.x=p.x-VW/2;cam.y=p.y-VH/2;
 
  ALPHA_MUL=(typeof zone204Mul==='function')?zone204Mul():0.45;   
  for(const z of g.zones){const zp=z.at?z.at.pol:null;if(typeof zone204Under==='function')zone204Under(g,z);
-  if(z.kind==='herb'){const hi=sprPol('fx_ding_cloud',zp,z.at&&z.at.ly);if(hi){drawSpr(hi,z.x,z.y,FXA.herb,false,0.75);continue;}}
+  if(z.kind==='herb'){herbRing343(g,z);const hi=sprPol('fx_ding_cloud',zp,z.at&&z.at.ly);if(hi){drawSpr(hi,z.x,z.y,FXA.herb,false,0.75);continue;}}
   if(z.kind==='pillar'){const pi=(z.castSprite&&spr(z.castSprite))||sprTa(z.w?z.w.lvl:1,zp,z.w&&z.w.liangyi,g,z.w);if(pi){const pulse=spr(zp==='陰'?'fx_pulse_yin':'fx_pulse_yang');if(pulse)drawSpr(pulse,z.x,z.y,FXA.pulse*(0.75+0.25*Math.abs(Math.sin(g.t*6))),false,.42);const lh=taIsLighthouse(pi);const width=lh?TA_LH_W:FXA.pillarW;queue.push({y:z.y,draw:()=>drawSprAnchor(pi,z.x,z.y,width,.5,lh?TA_LH_AY:878/960,.96)});continue;}}
   if(z.kind==='fire'){const fi=sprPol('fx_zone_fire',zp);if(fi){drawSpr(fi,z.x,z.y,FXA.fire,false,0.8);continue;}}
   if(z.kind==='ember'){const ei=spr('trial_guohuo_coal')||spr('fx_zone_fire');if(ei){drawSpr(ei,z.x,z.y,z.r*FXS.ember);continue;}}
@@ -2937,7 +2937,7 @@ function step(g,dt){if(g.tut){tutTick(g,dt);if(!g.tut||G!==g)return;}if(g.luHold
 }
 
 function refreshContinue(){const cb=$('btnContinue'),cr=$('contRow'),cn=$('contNote'),bs=$('btnStart');   
-  if(RUN_RESUME&&META_READY&&runStale()){runClear();   try{toast('續行的存檔點是舊版本留下的，不能沿用（帶走的法寶與靈獸不受影響）',4);}catch(e){}}
+  if(RUN_RESUME&&META_READY&&runStale()){   try{toast('這份進度暫時無法讀取，已保留原存檔。',4);}catch(e){}}
   const rec=RUN_RESUME?runPeek():null;if(cb&&cr&&cn&&bs){if(rec){const S0=STAGES[rec.stage];cb.textContent='續行：'+S0.sub+' '+S0.name+'（'+CLASSES[rec.cls].name+'）';cr.style.display='';cn.style.display='';if(!soulTitle(rec,cb,cn))cn.innerHTML='<span class="nb">續行會從這一關的開頭再打；</span><span class="nb">另起一世會放掉它。'+(rec.resumes>0?'（已續行 '+(rec.resumes|0)+' 次）':'')+'</span>';   bs.textContent='另起一世';}else{cr.style.display='none';cn.style.display='none';bs.textContent='選道途開局';}}}
 function refreshTitleCore(){const s=SAVE;{const pacts=s.pacts&&Object.keys(s.pacts).some(k=>s.pacts[k]);const runs=lifeRules()?lifeTempleOpen(s):((s.ledger&&(s.ledger.runs||0))||0);const dao=((s.daoxing&&s.daoxing.points)||0)>0||(s.daoxing&&s.daoxing.nodes&&s.daoxing.nodes.length>0);const bp=$('btnPact');if(bp)bp.style.display='none'; const bt=$('btnTemple');if(bt)bt.style.display=runs>0?'':'none';const bd=$('btnDao');if(bd)bd.style.display=dao?'':'none';}refreshContinue();
  const cp=currentProfile();$('acctLine').textContent='名號 '+(cp?cp.name:'')+'　命宮 '+fateTextFull(SAVE.fate)+((SAVE.innate&&innateText())?'　命格 '+innateText():'');$('saveInfo').innerHTML=(lifeRules()?lifeSummary(s):('累世：'+s.ledger.runs+' 局、通關 '+s.ledger.wins))+'、最高第 '+s.best.level+' 級・'+Math.floor(s.best.time/60)+' 分 '+(s.best.time%60)+' 秒　'+(dxText213()?(dxU(dxNow())+gdTitle(s.cur.gongde)+'　香火 '+s.cur.xianghuo+'　妖魂 '+(s.cur.souls||0)):(dxU(dxNow())+'　香火 '+s.cur.xianghuo+gdTitle(s.cur.gongde)))+(s.lastDeath&&hasNode('canhun')&&s.lastDeath.elem?'　回魂：對'+s.lastDeath.elem+'多一成抗性':'')+(storeStatusText()?'<div class="swarn">'+esc(storeStatusText())+'</div>':'');try{assetLine();}catch(e){}}
@@ -2993,7 +2993,7 @@ document.querySelectorAll('.card').forEach(c=>{c.tabIndex=0;c.onclick=()=>{if(SA
  c.dataset.go='';clearInput();G=newRun(c.dataset.cls,(typeof stage316Pick==='function')?stage316Pick():(SAVE.settings.stage||'yingge'));G.gender=heroGender(c.dataset.cls);runCheckpoint(G);   MODE='run';acc=0;show(null);banner(STAGES[G.stage].sub+' '+STAGES[G.stage].name+'　'+DAJING[Math.min(6,G.dajing||0)]+'　命宮 '+fateText(SAVE.fate)+(G.inherited?'（承襲）':'')+'　流年'+G.jie.name,3);{const g0=G;if(typeof tutWanted==='function'&&tutWanted())tutAsk(g0);}   };c.onkeydown=e=>{if(e.key==='Enter')c.onclick();};});
 $('btnResume').onclick=()=>{show(null);MODE='run';};
 
-{const cb=$('btnContinue');if(cb)cb.onclick=()=>{let soul=false;let g=soulRestore();if(g)soul=true;else g=runRestore();   let ok=!!g;if(ok){try{render(g);}catch(e){ok=false;}}if(!ok){runClear();toast('存檔點讀不回來，只能另起一世');refreshTitle();return;}clearInput();G=g;MODE='run';acc=0;show(null);const S0=STAGES[g.stage];{const rt=(typeof runRollbackText==='function')?runRollbackText(RUN_ROLLED):'';banner(soul?('靈魂記憶：回到 '+S0.sub+' '+S0.name+' 第 '+soulMmss(g.t)+'（這一世第 '+g.resumes+' 次）'+(rt?'；'+rt:'')):('續行 '+S0.sub+' '+S0.name+'：從這一關的開頭再打（這一世第 '+g.resumes+' 次續行）'+(rt?'；'+rt:'')),rt?5:3.5);}};}$('btnQuit').onclick=()=>{if(G&&G.tut&&typeof tutEnd==='function'){show(null);tutEnd(G,'skip');return;}   if(G){G.killedBy='放棄';G.over=true;G.p.dead=true;endRun(G);}};
+{const cb=$('btnContinue');if(cb)cb.onclick=()=>{const resumed=resume343();if(!resumed)return;const {g,soul}=resumed;   clearInput();G=g;MODE='run';acc=0;show(null);const S0=STAGES[g.stage];{const rt=(typeof runRollbackText==='function')?runRollbackText(RUN_ROLLED):'';banner(soul?('靈魂記憶：回到 '+S0.sub+' '+S0.name+' 第 '+soulMmss(g.t)+'（這一世第 '+g.resumes+' 次）'+(rt?'；'+rt:'')):('續行 '+S0.sub+' '+S0.name+'：從這一關的開頭再打（這一世第 '+g.resumes+' 次續行）'+(rt?'；'+rt:'')),rt?5:3.5);}};}$('btnQuit').onclick=()=>{if(G&&G.tut&&typeof tutEnd==='function'){show(null);tutEnd(G,'skip');return;}   if(G){G.killedBy='放棄';G.over=true;G.p.dead=true;endRun(G);}};
 $('btnToDao').onclick=()=>{G=null;refreshTitle();openDao();};
 if(!RUN_RESUME){const hs=$('howSave');if(hs)hs.textContent='存檔：進度存在這台裝置的瀏覽器裡，只記累世的東西；打到一半關掉，要從標題重新開那一關。換裝置請到「存檔」匯出再匯入。';}   
 function startGameInterface(){applyHand();{const sv=$('subVer');if(sv)sv.textContent=IS_PROD?('七鯤身 '+GAME_VERSION):('七鯤身 試玩版 '+GAME_VERSION);}loadAssets();if(devHash('#verify'))$('btnAmode').style.display='';if(devHash('#devlog')||devHash('#verify'))$('btnDev').style.display='';$('btnAmode').textContent='試煉版：'+(SAVE.settings.amode?'開':'關');refreshContinue();openLogin();requestAnimationFrame(frame);}
@@ -3041,7 +3041,7 @@ function runDecode(pack){const nodes=pack.nodes;const objs=nodes.map(n=>(n&&n.a)
   else if(n.o&&typeof n.o==='object'&&!Array.isArray(n.o))for(const k of Object.keys(n.o)){if(k==='__proto__'||k==='constructor'||k==='prototype'||/[<>]/.test(k))throw new Error('鍵不合格');o[k]=dec(n.o[k]);}else throw new Error('節點不合格');});
  return dec(pack.top);}
 
-function runCheckpoint(g){if(!RUN_RESUME||!g||g.over)return false;try{const rec={v:RUN_CKPT_V,ver:GAME_VERSION,at:Date.now(),cls:g.cls,stage:g.stage,seed:g.seed,resumes:g.resumes||0,rs:_rs,rngSeed:RNG_SEED,pack:runEncode(g)};if(typeof RESUME_ROLLBACK!=='undefined'&&RESUME_ROLLBACK)rec.base=runMetaSnap();   store();const ok=lsSet(runKey(),JSON.stringify(rec));if(ok&&rec.base)runLeftWrite(rec.stage,rec.cls,rec.seed,rec.base);if(!ok){try{toast('存檔點寫不進去：這一關中途離開將無法續行',4);}catch(e){}}return ok;}catch(e){return false;}}
+function runCheckpoint(g){if(!RUN_RESUME||!g||g.over)return false;try{const rec={v:RUN_CKPT_V,ver:GAME_VERSION,at:Date.now(),cls:g.cls,stage:g.stage,seed:g.seed,resumes:g.resumes||0,rs:_rs,rngSeed:RNG_SEED,pack:runEncode(g)};if(typeof RESUME_ROLLBACK!=='undefined'&&RESUME_ROLLBACK)rec.base=runMetaSnap();   const ok=store()&&lsSet(runKey(),JSON.stringify(rec));if(ok&&rec.base)runLeftWrite(rec.stage,rec.cls,rec.seed,rec.base);if(!ok){try{toast('存檔點寫不進去：這一關中途離開將無法續行',4);}catch(e){}}return ok;}catch(e){return false;}}
 
 function runRestore(){if(!RUN_RESUME)return null;const rec=runPeek();if(!rec)return null;let g=null;try{g=runDecode(rec.pack);}catch(e){return null;}
  if(!g||typeof g!=='object'||Array.isArray(g)||g.cls!==rec.cls||g.stage!==rec.stage||!g.p||typeof g.p!=='object'||!Array.isArray(g.weapons)||!Array.isArray(g.enemies)||!g.ledger||typeof g.ledger!=='object'||!g.passives||typeof g.passives!=='object')return null;
@@ -6667,7 +6667,7 @@ function soulKey(){return saveKey()+'_soul_run';}
 function soulBusy(g){return !!(g.tut||g.trial||g.settle||g.jjCup||g.cap3M||g.jieFail||(g.capture&&(g.capture.state==='chant'||g.capture.state==='cup')));}
 function soulSave(g){if(!soulOn()||!g||g.over||!g.p||g.p.dead||!(g.p.hp>0)||soulBusy(g))return false;if(!runHas(g))return false;
  try{for(const a of (g.allies||[])){if(a._org){delete a._org;delete a._orgP;}}
-  const rec={v:RUN_CKPT_V,ver:GAME_VERSION,at:Date.now(),cls:g.cls,stage:g.stage,seed:g.seed,resumes:g.resumes||0,rs:_rs,rngSeed:RNG_SEED,soul:1,t:Math.round(g.t),pack:runEncode(g)};if(typeof RESUME_ROLLBACK!=='undefined'&&RESUME_ROLLBACK)rec.base=runMetaSnap();return lsSet(soulKey(),JSON.stringify(rec));}catch(e){return false;}}
+  const rec={v:RUN_CKPT_V,ver:GAME_VERSION,at:Date.now(),cls:g.cls,stage:g.stage,seed:g.seed,resumes:g.resumes||0,rs:_rs,rngSeed:RNG_SEED,soul:1,t:Math.round(g.t),pack:runEncode(g)};if(typeof RESUME_ROLLBACK!=='undefined'&&RESUME_ROLLBACK)rec.base=runMetaSnap();return savePair343(rec);}catch(e){return false;}}
 
 function soulPeek(){if(!soulOn())return null;const ent=runPeek();if(!ent)return null;const raw=lsGet(soulKey());if(!raw)return null;let o=null;try{o=JSON.parse(raw);}catch(e){return null;}
  if(!o||typeof o!=='object'||o.v!==RUN_CKPT_V||!runVersionCompatible(o.ver)||!o.soul||!o.pack||typeof o.pack!=='object'||!Array.isArray(o.pack.nodes)||o.stage!==ent.stage||o.cls!==ent.cls||o.seed!==ent.seed||typeof o.rs!=='number'||!isFinite(o.rs)||!(Number(o.at)>=Number(ent.at)))return null;return o;}
@@ -13569,12 +13569,12 @@ function cups300Glow(img,p){try{img.style.filter=(p===null||p===undefined)?'':('
 (function(){const prev=throwCups;throwCups=function(g,p,title,cb,opts){const r=prev.apply(this,arguments);if(!v300()||typeof document==='undefined')return r;
   try{$('cupTitle').textContent=String(title).replace(/^收妖：/,'收伏：');const img=$('cupImg'),ok=$('cupOk'),o=opts||{},f=ok.onclick;cups300Glow(img,o.showP!==undefined?o.showP:p);ok.onclick=function(){cups300Glow(img,null);return f.apply(this,arguments);};}catch(e){}return r;};})();
 
-function cups300Once(g,p,title,cb){show('cups');const img=$('cupImg'),ok=$('cupOk'),msg=$('cupMsg');$('cupA').className='cup';$('cupB').className='cup';
+function cups300Once(g,p,title,cb,M){show('cups');const img=$('cupImg'),ok=$('cupOk'),msg=$('cupMsg');$('cupA').className='cup';$('cupB').className='cup';
  $('cupTitle').textContent=title;img.className='';img.innerHTML=iconHTML('icon_cup_sheng','cupi');cups300Glow(img,p);msg.textContent='只擲這一次。';ok.textContent='擲筊';ok.disabled=false;
  const face=function(x){return iconHTML(x==='聖'?'icon_cup_sheng':'icon_cup_yin','cupi');};
- ok.onclick=function(){ok.disabled=true;msg.textContent='……';cups300Glow(img,null);const anim=(typeof setInterval==='function')&&!reduceMotion;let n=0,iv=null;if(anim){img.className='toss';iv=setInterval(function(){img.innerHTML=face(['聖','陰'][n++%2]);},110);}
-  setTimeout(function(){if(iv)clearInterval(iv);const res=rng()<p?'聖':'陰';img.className=anim?'land':'';img.innerHTML=face(res);if(anim)setTimeout(function(){img.className='';},450);
-   msg.textContent=res==='聖'?'聖筊：神明同意。':'陰筊：神明不允。';ok.textContent='確定';ok.disabled=false;ok.onclick=function(){cb(res==='聖');};},anim?1100:30);};}
+ ok.onclick=function(){if(ok.disabled)return;ok.disabled=true;const fixed=M?cupRoll343(g,M):null;msg.textContent='……';cups300Glow(img,null);const anim=(typeof setInterval==='function')&&!reduceMotion;let n=0,iv=null;if(anim){img.className='toss';iv=setInterval(function(){img.innerHTML=face(['聖','陰'][n++%2]);},110);}
+  setTimeout(function(){if(iv)clearInterval(iv);if(M&&g.v3sb!==M)return;const res=(M?fixed:rng()<p)?'聖':'陰';img.className=anim?'land':'';img.innerHTML=face(res);if(anim)setTimeout(function(){img.className='';},450);
+   msg.textContent=res==='聖'?'聖筊：神明同意。':'陰筊：神明不允。';ok.textContent='確定';ok.disabled=false;ok.onclick=function(){if(ok.disabled)return;ok.disabled=true;cb(res==='聖');};},anim?1100:30);};if(M&&typeof M.roll343==='boolean')ok.onclick();}
 
 
 function hj300N(id,sz){const a=v300S().hj[id];return a?(a[sz]|0):0;}
@@ -13705,12 +13705,16 @@ function sb300Kind(g,e){if(!g||!e||e.cls!=='boss'||e.rushBoss||g.rush||g.tut)ret
 function sb300Special(g){try{const L=stageMinibosses(g).filter(function(m){return !m.hidden;});if(!L.length||Object.keys((g.mb&&g.mb.killed)||{}).length)return false;return L.every(function(m){return !!g.mb.captured[m.id];});}catch(e){return false;}}
 function sb300Rate(g){return SB300_P[sb300Special(g)?1:0];}
 
-function sb300Begin(g,e,nxt){const id=e.v3sb;e.v3sb=null;if(!id)return false;hj300Give(g,id,1);g.v3sb={id:id,name:e.name,nxt:nxt||null,pr:sb300Rate(g),med:!!e.mediated};
+function sb300Begin(g,e,nxt){const id=e.v3sb;e.v3sb=null;if(!id)return false;awardBase343(g,id);g.v3sb={id:id,name:e.name,nxt:nxt||null,pr:sb300Rate(g),med:!!e.mediated};
  if(e.mediated){sb300Done(g,true);return true;}
  if(!nxt||!cap300Menu(g)){sb300Done(g,rng()<g.v3sb.pr);return true;}
  sb300CupShow(g);return true;}
-function sb300CupShow(g){const M=g.v3sb;if(!M||typeof document==='undefined')return;MODE='menu';cups300Once(g,M.pr,'收伏：'+M.name,function(ok){show(null);MODE='run';sb300Done(g,ok);});}
+function sb300CupShow(g){const M=g.v3sb;if(!M||typeof document==='undefined')return;MODE='menu';const a=receipt343(g,M.id);if(a.done){sb300Done(g,a.ok);return;}if(typeof a.roll==='boolean')M.roll343=a.roll;cups300Once(g,M.pr,'收伏：'+M.name,function(ok){if(g.v3sb!==M||G!==g)return;show(null);MODE='run';sb300Done(g,ok);},M);}
 function sb300Done(g,ok){const M=g.v3sb;if(!M)return;g.v3sb=null;
+ const receipt=receipt343(g,M.id);
+ if(receipt.done){replayAward343(g,M,receipt);return;}
+ receipt.first=!!(ok&&!M.med&&!(SAVE.achv&&SAVE.achv.guiwei));
+ if(typeof receipt.roll==='boolean')ok=receipt.roll;
  const gh=!ok&&typeof sb306Roll==='function'&&sb306Roll(g,M);   
  if(ok){hj300Give(g,M.id,1);gd300Add(GD300_SB);se300Add(g,SE300_BOSS);
   if(!M.med){
@@ -13718,6 +13722,7 @@ function sb300Done(g,ok){const M=g.v3sb;if(!M)return;g.v3sb=null;
    g.ledger.sbCaught=(g.ledger.sbCaught||0)+1;v300S().ev.qy.guiwei=1;
    metaAchv(g);bl300Check(g);
   }}
+ receipt.done=true;receipt.ok=!!ok;receipt.gh=!!gh;
  g.v3sbNote={name:M.name,id:M.id,ok:!!ok,med:!!M.med,gh:!!gh};try{store();}catch(er){}
  if(M.nxt)openSettle(g,M.nxt);else{try{banner(sb300Text(g.v3sbNote),3);}catch(er){}}}
 function sb300Text(N){if(!N)return '';if(!N.ok)return N.gh?(N.name+'被感化：得'+hj300Short(N.id,1,N.name)+'兩顆'):('得'+hj300Name(N.id,1));return (N.med?'觀音調停':(N.name+'歸位'))+'：得'+hj300Short(N.id,1,N.name)+'兩顆、功德 +'+GD300_SB;}
@@ -14583,7 +14588,7 @@ function gxDense(g,r,find){const p=g.p,L=g.enemies.filter(function(e){return !e.
  let best=L[0],bn=-1;const S=L.length>40?L.slice(0,40):L,rr=r*r;for(const a of S){let n=0;for(const b of L)if(d2(a,b)<rr)n++;if(a.cls==='boss')n+=3;if(n>bn){bn=n;best=a;}}return best;}
 
 function gxLine(g,x,y,ang,len,w,k,each){const cx=Math.cos(ang),cy=Math.sin(ang);let n=0;for(const e of g.enemies){if(e.dead||e.cls==='勾魂')continue;const dx=e.x-x,dy=e.y-y,t=dx*cx+dy*cy;if(t<-e.r||t>len+e.r)continue;if(Math.abs(dx*cy-dy*cx)>w*0.5+e.r)continue;n++;gxHit(g,e,k);if(each)each(e);}return n;}
-function gxDelay(X,t,fn){if(X.D.length<24)X.D.push({t:t,fn:fn});}
+function gxDelay(X,t,kind,data){if(X.D.length<24)X.D.push({t,kind,data});}
 function gxZone(g,o){const L=g.gxZ||(g.gxZ=[]);o.t0=o.t;o.tk=o.tk||0;L.push(o);if(L.length>14)L.splice(0,L.length-14);return o;}
 
 
@@ -14672,7 +14677,7 @@ function gx300Marks(g,dt,X){if(!X.M.mk)return;for(const e of g.enemies){if(e.dea
   if(e.gxK>0)e.gxK-=dt;if(e.gxW>0)e.gxW-=dt;if(e.gxS>0)e.gxS-=dt;
   if(e.gxLt>0){e.gxLt-=dt;if(e.gxLt<=0)e.gxL=null;}
   if(e.gxSee)e.vis=1;}}
-function gx300Delays(g,X,dt){const L=X.D;for(const d of L){d.t-=dt;if(d.t<=0&&!d.done){d.done=1;try{d.fn(g,X);}catch(e){gx300Err(e);}}}X.D=L.filter(function(d){return !d.done;});}
+function gx300Delays(g,X,dt){const L=X.D;for(const d of L){d.t-=dt;if(d.t<=0&&!d.done){d.done=1;try{gxDispatch343(g,d);}catch(e){gx300Err(e);}}}X.D=L.filter(function(d){return !d.done;});}
 
 
 
@@ -14821,7 +14826,7 @@ function gxNear(g,r,f){return aimEnemy(g,g.p.x,g.p.y,r||320,f);}
 function gxRand(g){const L=gxAll(g,60);return L.length?L[Math.floor(rng()*L.length)]:null;}
 function gxAng(g,e){return Math.atan2(e.y-g.p.y,e.x-g.p.x);}
 function gxSmHit(g,e,k){if(!e||e.dead)return 0;return dealDamage(g,e,sm300U(g)*k,null,gxSrc());}
-function gxFire(g,x,y,r,t,k){return gxZone(g,{x:x,y:y,r:r,t:t,ev:0.5,fl:'fx_flame_dong',fn:function(g,z){for(const e of gxList(g,z.x,z.y,z.r))gxBurn(g,e,k);}});}
+function gxFire(g,x,y,r,t,k){return gxZone(g,{x:x,y:y,r:r,t:t,ev:0.5,fl:'fx_flame_dong',burn343:k,fn:function(g,z){for(const e of gxList(g,z.x,z.y,z.r))gxBurn(g,e,k);}});}
 
 var GX300={
 
@@ -14912,7 +14917,7 @@ var GX300={
  post:function(g,X,e,dmg,src,r){if(!(e.gxLt>0)||!e.gxL)return;for(const m of e.gxL)if(m!==e&&!m.dead)dealDamage(g,m,r*0.5,null,gxSrc('gxl'));}},
 '豐':{t:'每 5 秒連落三道雷火，落點留火 3 秒。',
  tick:function(g,X,dt){gxEvery(X,'a',5,dt,function(){const e0=gxNear(g,320);if(!e0)return false;
-   for(let i=0;i<3;i++)gxDelay(X,i*0.25,function(g){const e=(e0&&!e0.dead)?e0:gxNear(g,320);if(!e)return;const x=e.x,y=e.y;hj300Fx(g,'fx_jiuxiao_bolt',x,y-34,60,0.3,{a:0.95});gxRing(g,x,y,60,1.5);gxFire(g,x,y,60,3,0.3);});});}},
+   for(let i=0;i<3;i++)gxDelay(X,i*0.25,'feng',e0);});}},
 '旅':{t:'主角每走一段路，身後燒起一道山火 4 秒。',
  tick:function(g,X,dt){const p=g.p,N=X.N;if(N.px===undefined){N.px=p.x;N.py=p.y;N.d=0;return;}const d=Math.hypot(p.x-N.px,p.y-N.py);N.px=p.x;N.py=p.y;if(d>80)return;N.d+=d;
   if(N.d>=200){N.d=0;gxFire(g,p.x,p.y,46,4,0.4);}}},
@@ -14923,7 +14928,7 @@ var GX300={
 
 '訟':{t:'每 7 秒指定血量最多的一隻，3 秒後落判一擊。',
  tick:function(g,X,dt){gxEvery(X,'a',7,dt,function(){let b=null;for(const e of gxAll(g,60))if(!b||e.hp>b.hp)b=e;if(!b)return false;b.gxJ=1;
-   gxDelay(X,3,function(g){b.gxJ=0;if(b.dead)return;hj300Fx(g,'fx_seal_stamp',b.x,b.y-b.r*0.4,80,0.4,{a:0.95});gxHit(g,b,5);});});}},
+   gxDelay(X,3,'song',b);});}},
 '無妄':{t:'每一下有機會引來一道飛雷，打隨機一隻妖。',
  hit:function(g,X,e,main){if(!main||rng()>=0.15)return;gxBolt(g,gxRand(g),1.5,'fx_lightning_arc');}},
 '大畜':{t:'每 6 秒才出手一次，那一下六倍傷害。',cdf:6,own:function(){return 6;}},
@@ -14966,7 +14971,7 @@ var GX300={
  all:function(g,X){return Math.min(0.3,Math.max(0,(g.p.lvl|0)-(X.S.lv0|0))*0.015);}},
 '萃':{t:'每 8 秒把附近的小妖聚到一點，再打一下。',
  tick:function(g,X,dt){gxEvery(X,'a',8,dt,function(){const p=g.p,c=gxDense(g,90,300);if(!c)return false;const x=c.x,y=c.y;hj300Fx(g,'fx_skill_gather',x,y,180,0.45,{a:0.85});
-   for(const e of gxList(g,p.x,p.y,300))gxPull(g,e,x,y,0.4);gxDelay(X,0.45,function(g){gxRing(g,x,y,70,1.5,'fx_pop_ring');});});}},
+   for(const e of gxList(g,p.x,p.y,300))gxPull(g,e,x,y,0.4);gxDelay(X,0.45,'cui',{x,y});});}},
 '升':{t:'這一關每擊倒 40 隻，全部傷害 +3%，最多 +30%。',
  kill:function(g,X){X.S.k=(X.S.k|0)+1;},all:function(g,X){return Math.min(0.3,Math.floor((X.S.k|0)/40)*0.03);}},
 '明夷':{t:'每 6 秒從地底竄出一圈暗火，打腳下的妖。',
@@ -14975,7 +14980,7 @@ var GX300={
  all:function(g,X,e){const p=g.p;return (e.hp/e.hpMax<p.hp/p.hpMax)?0.2:0;}},
 '震':{t:'每 7 秒連震兩次：身邊的妖受傷並暈 1 秒，首領不暈。',
  tick:function(g,X,dt){gxEvery(X,'a',7,dt,function(){const p=g.p;if(!gxList(g,p.x,p.y,130).length)return false;
-   const q=function(g){const p=g.p;gxRing(g,p.x,p.y,130,1,'fx_shock_ring',function(e){gxStun(g,e,1);});};q(g);gxDelay(X,0.4,q);});}},
+   const q=function(g){const p=g.p;gxRing(g,p.x,p.y,130,1,'fx_shock_ring',function(e){gxStun(g,e,1);});};q(g);gxDelay(X,0.4,'zhen',null);});}},
 '坎':{t:'每 7 秒在最近的妖腳下開水坑 5 秒：緩速一半、多受 20% 傷害。',mk:1,slowPos:1,
  tick:function(g,X,dt){gxEvery(X,'a',7,dt,function(){const e0=gxNear(g,320);if(!e0)return false;
    gxZone(g,{x:e0.x,y:e0.y,r:80,t:5,ev:0.25,im:'fx_water_vortex_ground',fn:function(g,z){for(const e of gxList(g,z.x,z.y,z.r)){if(gxFree(g,e)){e.gxS=0.4;e.gxSf=0.5;}gxVul(e,0.2,0.4);}}});});}},
@@ -15744,7 +15749,7 @@ function sum307Mark(g,reachedFifth){
  const order=typeof order207Of==='function'?order207Of(g):STAGE_ORDER,fifth=order[4];
  const n334=SUM334?sum334Count(g):-1;
  const reachedFifth=n334>=0?n334>=SUM307_AT:(g.stage===fifth||!!(g.lifeProgress&&g.lifeProgress.fifthReached)||(g.ledger.settles||[]).some(row=>row&&row.stage===fifth));
- if(reachedFifth)sum307Mark(g,true);
+ if(reachedFifth&&(!FORM343||full||death))sum307Mark(g,true);
  const result=previous.apply(this,arguments);
  if(sum307Pending()&&typeof HEADLESS!=='undefined'&&!HEADLESS)sum307Go('death');
  return result;
@@ -19026,7 +19031,7 @@ function jl334HTML(){if(!jl334On())return '';const L=jl334Lu(),N=jl334LuNeed(),b
  h+='<p class="small"><b>副法器升階</b>：要那一條線的碎片，不夠的用晶石補。</p>';
  for(const id of FRAG300_LINES){const W=WEAPONS[id];if(!W)continue;const j=fuRec(id).jie|0,X=jl334Next(id);
   let tag,desc;if(!X){tag='已滿';desc='已經是'+JL334_JIE[j];}
-  else{tag='碎片 '+X.frag+'・功德 '+X.gd;if(busy)desc='這一世還沒結束，結束後才能辦';else if(X.to>L)desc='現在'+JL334_JIE[j]+'；金爐要先升到 '+X.to+' 階';else desc='現在'+JL334_JIE[j]+'；成功率 '+Math.round(X.rate*100)+'%；有碎片 '+jl334Frag(id)+' 塊';}
+  else{tag='碎片 '+X.frag+'・功德 '+X.gd;if(busy)desc='這一世還沒結束，結束後才能辦';else if(X.to>L)desc='現在'+JL334_JIE[j]+'；金爐要先升到 '+X.to+' 階';else desc='現在'+JL334_JIE[j]+'。升階失敗仍耗碎片與晶石，功德全退。持有碎片 '+jl334Frag(id)+' 塊';}
   h+='<button type="button" class="opt" data-jl334="up:'+id+'"'+(jl334UpCan(id)?'':' disabled')+'><b>'+ic('item_shard_'+id)+W.names[0]+(X?' 升到'+JL334_JIE[X.to]:'')+'<span class="tag">'+tag+'</span></b><small>'+desc+'</small></button>';}
  return h;}
 (function(){try{if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e&&e.target&&e.target.closest?e.target.closest('[data-jl334]'):null;if(!t||t.disabled)return;
@@ -19881,7 +19886,7 @@ function sv340Save(g,k){if(!sv340On()||!g||g.over||g.tut||g.dream201||!g.p||g.p.
   const st=(k==='settle'&&g.settle)?JSON.parse(JSON.stringify(g.settle)):null;
   const rec={v:RUN_CKPT_V,ver:GAME_VERSION,at:Date.now(),cls:g.cls,stage:g.stage,seed:g.seed,resumes:g.resumes||0,rs:_rs,rngSeed:RNG_SEED,soul:1,t:Math.round(g.t),pack:runEncode(g),sv340:{k:k,st:st}};
   if(typeof RESUME_ROLLBACK!=='undefined'&&RESUME_ROLLBACK)rec.base=runMetaSnap();
-  return lsSet(soulKey(),JSON.stringify(rec));}catch(e){return false;}}
+  return savePair343(rec);}catch(e){return false;}}
 function sv340Cup(g){return !!(g&&g.v3sb&&!g.settle&&g.boss&&g.boss.dead);}
 
 (function(){if(typeof openSettle!=='function')return;const prev=openSettle;openSettle=function(g,nxt){const r=prev.apply(this,arguments);
@@ -20106,6 +20111,352 @@ function tu342Guard(im,text){if(!TU342_FALLBACK||!im||im.tagName!=='IMG')return 
    n.src=o.getAttribute('src')||'';let t='';try{t=opt325Parts(card).title;}catch(e){}
    it.iconNode=tu342Guard(n,t);}catch(e){}
   return it;};
+})();
+
+function gxDispatch343(g,d){
+ const b=d.data;
+ switch(d.kind){
+ case 'feng':{
+  const e=b&&!b.dead?b:gxNear(g,320);if(!e)return;
+  hj300Fx(g,'fx_jiuxiao_bolt',e.x,e.y-34,60,0.3,{a:0.95});
+  gxRing(g,e.x,e.y,60,1.5);gxFire(g,e.x,e.y,60,3,0.3);break;}
+ case 'song':
+  if(!b)return;b.gxJ=0;if(b.dead)return;
+  hj300Fx(g,'fx_seal_stamp',b.x,b.y-b.r*0.4,80,0.4,{a:0.95});gxHit(g,b,5);break;
+ case 'cui':if(b)gxRing(g,b.x,b.y,70,1.5,'fx_pop_ring');break;
+ case 'zhen':gxRing(g,g.p.x,g.p.y,130,1,'fx_shock_ring',e=>gxStun(g,e,1));break;
+ }
+}
+function zone343(g,z){
+ const L=gxList(g,z.x,z.y,z.r);
+ if(z.fl==='fx_flame_dong'){
+  const k=z.burn343===0.3||(!z.burn343&&z.r===60)?0.3:0.4;
+  for(const e of L)gxBurn(g,e,k);
+ }else if(z.ev===0.25){
+  for(const e of L){if(gxFree(g,e)){e.gxS=0.4;e.gxSf=0.5;}gxVul(e,0.2,0.4);}
+ }else{
+  for(const e of L){gxSlow(g,e,1);gxHit(g,e,0.2);}
+  if(d2(g.p,z)<z.r*z.r)gxHeal(g,0.005);
+ }
+}
+(function(){
+ const decode=runDecode;
+ runDecode=function(pack){
+  const g=decode(pack),X=g&&g.gx;
+  if(!X||!Number.isInteger(X.c)||X.c<0||X.c>=64)return g;
+  X.M=GX300[gua300(X.c).name];
+  X.D=(X.D||[]).filter(d=>d&&!d.done&&Number.isFinite(d.t)&&['feng','song','cui','zhen'].includes(d.kind));
+  for(const e of g.enemies||[])if(e.gxJ&&!X.D.some(d=>d.kind==='song'&&d.data===e))e.gxJ=0;
+  for(const z of g.gxZ||[])if(z.fl==='fx_flame_dong'||z.im==='fx_water_vortex_ground')z.fn=zone343;
+  return g;
+ };
+
+ const next=nextStageCore;
+ nextStageCore=function(g,nxt){
+  for(const k of ['jg304At','mb340T','mb340S','boss340T','boss340S','vein340S','gap343','tips343','trialSave343','w197','e197'])delete g[k];
+  g.trialFailCd=0;g.trialPending=false;delete g.tipUrgent343;delete g.refund343;
+  for(const w of g.weapons||[])w.jjCdUntil=0;
+  return next.apply(this,arguments);
+ };
+})();
+var QUIT343=true,FORM343=true,PRACTICE343=true;
+function shortQuit343(g){
+ return QUIT343&&g.killedBy==='放棄'&&g.t<YS334_SEC&&!(g.stageClears>0)&&!(g.ledger.settles||[]).length&&!g.tut&&!g.dream201;
+}
+
+function receipt343(g,id){
+ const D=v300S(),key=[g.lifeRun||0,g.seed,g.cls,g.stageClears||0,g.stage,id].join('|');
+ if(!D.award343||D.award343.key!==key)D.award343={key,base:false};
+ return D.award343;
+}
+function ledger343(g,id){(g.ledger.hj||(g.ledger.hj=[])).push([id,1]);}
+function awardBase343(g,id){
+ const a=receipt343(g,id);
+ if(!a.base){a.base=true;hj300Give(g,id,1);}else ledger343(g,id);
+}
+function cupRoll343(g,M){
+ const a=receipt343(g,M.id);
+ if(typeof a.roll!=='boolean')a.roll=typeof M.roll343==='boolean'?M.roll343:rng()<M.pr;
+ M.roll343=a.roll;
+ if(sv340On()&&runHas(g))sv340Save(g,'cup');
+ return a.roll;
+}
+function replayAward343(g,M,a){
+ if(a.ok||a.gh)ledger343(g,M.id);
+ if(a.gh)g.ledger.sbGanhua=(g.ledger.sbGanhua||0)+1;
+ if(a.ok){
+
+  if(g.refund343)gd300Add(g.refund343);
+  se300Add(g,SE300_BOSS);
+  if(!M.med)g.ledger.sbCaught=(g.ledger.sbCaught||0)+1;
+ }
+ delete g.refund343;
+ g.v3sbNote={name:M.name,id:M.id,ok:a.ok,med:!!M.med,gh:a.gh};
+ if(M.nxt)openSettle(g,M.nxt);
+}
+(function(){
+ const clean=v300Clean;
+ v300Clean=function(raw,P){
+  const D=clean(raw,P),a=raw&&raw.award343;
+  if(a&&typeof a.key==='string'&&a.key.length<190&&/^[a-zA-Z0-9_|.-]+$/.test(a.key)){
+   D.award343={key:a.key,base:a.base===true,done:a.done===true,ok:a.ok===true,gh:a.gh===true,first:a.first===true};
+   if(typeof a.roll==='boolean')D.award343.roll=a.roll;
+  }
+  return D;
+ };
+ for(const soul of [true,false]){
+  const prev=soul?soulRestore:runRestore;
+  const restore=function(){
+   const g=prev.apply(this,arguments),a=g&&v300S().award343;
+   if(g&&g.ys334)g.ys334.res=1;
+   if(g&&a&&a.done&&a.ok&&!g.v3sbNote&&RUN_ROLLED&&RUN_ROLLED.gd>=GD300_SB&&a.key===[g.lifeRun||0,g.seed,g.cls,g.stageClears||0,g.stage,'sb_'+g.stage].join('|'))g.refund343=Math.min(RUN_ROLLED.gd,GD300_SB+(a.first?20:0));
+   return g;
+  };
+  if(soul)soulRestore=restore;else runRestore=restore;
+ }
+ const save=soulSave;
+ soulSave=function(g){
+  if(g&&g.settle)return false;
+  if(g&&g.jj332)return false;
+  return save.apply(this,arguments);
+ };
+})();
+function savePair343(rec){
+ const raw=JSON.stringify(rec);
+ if(!store())return false;
+ if(lsSet(soulKey(),raw))return true;
+ try{toast('進度未更新，請保留分頁並騰出空間後再試。',5);}catch(e){}
+ return false;
+}
+function resume343(){
+ const old=G;
+ for(const soul of [true,false]){
+  if(soul&&!soulPeek())continue;
+  try{
+   const g=soul?soulRestore():runRestore();
+   if(!g)throw Error('restore');
+   G=g;
+   try{render(g);}catch(e){clearInput();render(g);}
+   return {g,soul};
+  }catch(e){
+   G=old;
+   if(soul&&runPeek()&&typeof confirm==='function'&&confirm('目前的進度讀取失敗。要從這一關的開頭重打嗎？取消可保留進度再試。'))continue;
+   toast('暫時無法續行，已保留存檔。請重新載入後再試。',5);
+   return null;
+  }
+ }
+ return null;
+}
+
+
+var GAP343=true;
+function gapState343(g){return GAP343&&SX340&&SX340_CUT&&g&&g.gap343;}
+function gapDue343(g){
+ const q=gapState343(g);if(!q)return true;
+ return !g.bossSpawned&&g.t+1e-7>=q.next&&sT(g)<(stageDef(g).bossAt||480)&&g.t<=352;
+}
+function midDue343(g){
+ return stageMinibosses(g).some(m=>!g.mb.spawned[m.id]&&(m.hidden?
+  (g.stageShrines||0)>=3&&sT(g)<SX340_HMB_TAB:m.at!=null&&sT(g)>=sx340MbAt(m)));
+}
+function markGap343(g){g.gap343.next=g.t+SX340_MB_STAGGER;}
+(function(){
+ const leave=jj332Leave,wait=sx340MbWait,mid=spawnMiniBoss,wave=wave197Tick,elite=elite197Tick,boss=spawnBoss;
+ jj332Leave=function(g){
+  const ok=leave.apply(this,arguments);
+  if(ok&&GAP343&&SX340&&SX340_CUT&&qig332Main(g)&&!g.tut&&!g.rush&&!g.dream201&&sx340K(g)>1){
+   if(!g.gap343)g.gap343={next:0};
+  }
+  if(ok)g.trialSave343=true;
+  return ok;
+ };
+ sx340MbWait=function(g){return !gapDue343(g)||wait(g);};
+ spawnMiniBoss=function(g,m){
+  const e=mid.apply(this,arguments);
+  if(gapState343(g)&&g.mb.spawned[m.id])markGap343(g);
+  return e;
+ };
+ wave197Tick=function(g,dt){
+  if(!gapState343(g))return wave(g,dt);
+  const W=g.w197||(g.w197={i:0,ph:'idle',t:0,dir:0,type:null,n:0});
+  if(W.ph!=='idle')return wave(g,dt);
+  if(W.i>=WAVE197_AT.length||sT(g)<WAVE197_AT[W.i]||!gapDue343(g)||wave197Busy(g)||midDue343(g))return W;
+  if(g.t+WAVE197_WARN+WAVE197_RUSH+0.1>=360)return W;
+  const n=W.n;wave(g,dt);if(W.n>n)markGap343(g);return W;
+ };
+ elite197Tick=function(g,dt){
+  if(!gapState343(g))return elite(g,dt);
+  const E=g.e197||(g.e197={next:ELITE197_FIRST,n:0});
+  const at=ELITE197_FIRST+ELITE197_EVERY*E.n;
+  if(at>ELITE197_LAST||sT(g)<at||!gapDue343(g)||wave197Busy(g)||midDue343(g))return null;
+  const e=elite197Spawn(g);
+  if(e){markGap343(g);E.next=at+ELITE197_EVERY;}
+  return e;
+ };
+ spawnBoss=function(g){
+  if(gapState343(g)&&!g.bossSpawned){
+   const skip={wave:Math.max(0,WAVE197_AT.length-(g.w197?.n||0)),elite:Math.max(0,1+Math.floor((ELITE197_LAST-ELITE197_FIRST)/ELITE197_EVERY)-(g.e197?.n||0)),mid:stageMinibosses(g).filter(m=>!m.hidden&&!g.mb.spawned[m.id]).length};
+   if(skip.wave||skip.elite||skip.mid)(g.ledger.skipped343||(g.ledger.skipped343=[])).push({stage:g.stage,...skip});
+  }
+  return boss.apply(this,arguments);
+ };
+})();
+function herbRing343(g,z){
+ if(g.cls!=='yao'||!(z.r>0))return;
+ ctx.save();ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,Math.PI*2);
+ ctx.lineWidth=3;ctx.strokeStyle='rgba(29,67,55,.68)';ctx.stroke();
+ ctx.lineWidth=1.5;ctx.strokeStyle=z.heal?'#FFF2AF':'#B6E2BA';ctx.setLineDash([8,5]);ctx.stroke();ctx.restore();
+}
+function urgent343(g){
+ if(!g)return false;
+ const w=g.w197;
+ return !!(g.bossSpawned||g.trial||g.jj332||g.zhen||g.cap3M||(w&&(w.ph==='warn'||w.ph==='rush'))||
+   (g.t>=37&&g.t<40&&sx340K(g)>1)||g.t<g.mb340T+4||g.t<g.tipUrgent343);
+}
+(function(){
+ const teach=teach197,tip=tipOnce;
+ teach197=function(k){
+  if(G&&k==='elite')G.tipUrgent343=G.t+4;
+  if(G&&(k==='altar'||k==='goal')&&urgent343(G)){
+   (G.tips343||(G.tips343={}))[k]=1;return false;
+  }
+  return teach(k);
+ };
+ tipOnce=function(id,msg,sec){
+  if(G&&urgent343(G)&&['xp','move','loot','mb'].includes(id))return false;
+  if(id==='mb'&&v300())msg='中首領瀕危時靠近，可選擇收伏或誅殺。';
+  return tip(id,msg,sec);
+ };
+ const apply=applyOption;let choosing=null;
+ applyOption=function(g,o){
+  if(!g||!o||g.trial||!(o.kind==='altar'||o.kind==='trial'||o.kind==='tupo'||o.jj))return apply.apply(this,arguments);
+  const old=choosing;choosing=g;
+  try{soulSave(g);return apply.apply(this,arguments);}finally{choosing=old;}
+ };
+ const t2=t2Start,qk=qkStart;
+ function before(g){if(g&&g!==choosing&&!g.guideJust&&!g.jj332&&!g.trial&&!g.trialPending&&!g.levelUpsQueued)soulSave(g);}
+ t2Start=function(g){before(g);return t2.apply(this,arguments);};
+ qkStart=function(g){before(g);return qk.apply(this,arguments);};
+ const tick=step;
+ step=function(g,dt){
+  const tr=g&&g.trial,r=tick.apply(this,arguments);
+  if(!g||g.over||g.tut||g.dream201)return r;
+  if(tr&&!g.trial)g.trialSave343=true;
+  if(g.trialSave343&&MODE==='run'&&!g.trial&&!g.jj332&&!soulBusy(g)&&!g.trialPending){
+   delete g.trialSave343;if(soulSave(g))g.soulT=0;
+  }
+  if(g.tips343&&MODE==='run'&&!urgent343(g)){
+   const k=Object.keys(g.tips343)[0];
+   if(k){delete g.tips343[k];if(k!=='altar'||altarAvailable(g))teach(k);}else delete g.tips343;
+  }
+  if(PRACTICE343&&!HEADLESS&&(tr||g.trial||practice343))practiceUI343(g);
+  return r;
+ };
+})();
+
+var practice343=null;
+function mm343(t){t=Math.max(0,Math.floor(t||0));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');}
+function practiceUI343(g){
+ const tr=g&&g.trial;
+ if(!tr||!(tr.guide||tr.prac)||MODE!=='run'||G!==g||g.over){
+  if(practice343){practice343.remove();practice343=null;}return;
+ }
+ if(!practice343){
+  const b=practice343=document.createElement('button');
+  b.id='practice343';b.type='button';b.className='alt';
+  for(const event of ['pointerdown','touchstart','mousedown'])b.addEventListener(event,e=>e.stopPropagation());
+  b.onclick=function(e){
+   e.stopPropagation();if(G!==g||MODE!=='run'||g.trial!==tr)return;
+   clearInput();b.remove();practice343=null;
+   if(tr.guide)guideFinish(g,tr,false);else if(tr.prac)qk2PracEnd(g,tr);
+  };
+  document.body.appendChild(b);
+ }
+ const s='關卡計時中 '+mm343(g.t)+'\n略過練習';
+ if(practice343.textContent!==s)practice343.textContent=s;
+}
+(function(){
+ const guide=guideBanner;
+ guideBanner=function(g,tr,kind){return tr.guide?'練習・'+kind+'｜關卡時間照走，練習不計劫厄':guide(g,tr,kind);};
+ const opt=cap3Options;
+ cap3Options=function(g,e){
+  const L=opt.apply(this,arguments);if(!v300())return L;
+  for(const x of L){
+   if(x.id==='cap'&&x.title==='收伏')x.sub='成功得功德 +'+GD300_CAPTURE+' 與魂晶，有機會收為靈獸';
+   if(x.id==='kill'){x.tag='功德 −'+GD300_KILL;if(!x.off)x.sub='立即取材，照常掉寶，可能取得魂晶。無法再收為靈獸';}
+  }
+  return L;
+ };
+ const html=hc333HTML,act=am300Act;
+ hc333HTML=function(){
+  const body=html();
+  if(!hc333On()||!hc333Keep()||HC333_UI.ask)return body;
+  const on=HC333_MODE==='keep';
+  return body+'<button class="alt reserve343" type="button" aria-pressed="'+on+'" data-am="reserve343">'+(on?'已保留':'保留')+'首次淬鍊材料（'+hc333Keep()+' 塊）'+(on?'・取消':'')+'</button>';
+ };
+ am300Act=function(a){
+  if(a!=='reserve343')return act.apply(this,arguments);
+  HC333_MODE=HC333_MODE==='keep'?'full':'keep';HC333_UI.ask=false;HC333_UI.note='';am300Render();
+ };
+ if(HEADLESS||typeof document==='undefined')return;
+ const st=document.createElement('style');
+ st.textContent=`
+ #pick .pk325-col .gsel{gap:4px;margin:3px 0}
+ #pick .pk325-col .gsel button{min-height:44px;min-width:44px;padding:1px 3px}
+ #pick .pk325-eq{gap:4px}
+ #pick .pk325-eq button.opt{width:44px;height:44px}
+ @media(max-width:365px){#pick .pk325-col .gsel,#pick .pk325-eq{gap:2px}#pick .pk325-col .gsel button{min-width:38px}#pick .pk325-eq button.opt{width:38px}}
+ #pick .fu{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ #practice343{position:fixed;z-index:45;bottom:calc(23% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;max-width:48vw;white-space:pre-line;line-height:1.35;touch-action:manipulation;margin:0;padding:4px 9px;font-size:13px;background:#fff0c9;color:#482e20;border:2px solid #7b4933;border-radius:12px}
+ #title.resume343 #btnXhGo{display:none!important}
+
+ #title.resume343 #btnContinue{width:100%;font-size:17px;min-height:46px}
+ .reserve343{min-height:44px;font-size:14px;margin:0 0 8px}
+ #settleOk,#btnRest197{min-height:44px}
+ #save343{color:#175744;font-weight:bold;margin:4px 0 8px}
+ `;st.id='ui343';document.head.appendChild(st);
+ const refresh=refreshContinue;
+ refreshContinue=function(){
+  const r=refresh.apply(this,arguments),rec=RUN_RESUME&&runPeek(),b=$('btnContinue');
+  if($('title'))$('title').classList.toggle('resume343',!!rec);
+  if($('btnStart'))$('btnStart').classList.toggle('alt',!!rec);
+  if(!rec||!b)return r;
+  const so=soulPeek(),S=STAGES[rec.stage],phase=so&&so.sv340;
+  b.textContent='續行・'+S.name+' '+(phase?(phase.k==='cup'?'過關擲筊':'過關結算'):mm343(so&&so.t));
+  b.setAttribute('aria-label',b.textContent+'・'+CLASSES[rec.cls].name);
+  return r;
+ };
+ const pause=openPause;
+ openPause=function(g){
+  const r=pause.apply(this,arguments);
+  if(g&&!g.tut&&!g.dream201&&runHas(g)){
+   const busy=soulBusy(g)||!!g.jj332,ok=!busy&&soulSave(g);
+   const so=soulPeek(),p=$('pauseStatus');
+   if(p)p.insertAdjacentHTML('afterbegin','<p id="save343">'+(busy?'考驗或選擇中，':ok?'':'這次未寫入，')+'已存至 '+STAGES[g.stage].name+' '+mm343(so&&so.t)+'</p>');
+  }else if(g&&!g.tut&&!g.dream201&&$('pauseStatus'))$('pauseStatus').insertAdjacentHTML('afterbegin','<p class="swarn">尚未建立這一關的存檔，請先別關閉。</p>');
+  return r;
+ };
+ const settle=renderSettle;
+ renderSettle=function(g){
+  const r=settle.apply(this,arguments),n=g&&g.settle&&STAGES[g.settle.nxt];
+  if(n&&$('settleOk'))$('settleOk').textContent='前往'+n.name;
+  return r;
+ };
+ const open=openLevelUp;
+ openLevelUp=function(g){
+  const r=open.apply(this,arguments);
+  if(g&&g.luList&&MODE==='menu'&&$('levelup')?.classList.contains('on')){
+   opt325Sync('levelup');
+   const S=OPT325_S.levelup;
+   if(S){if(S.api.tap)S.api.tap.last=null;S.t0=Date.now();}
+   if(g.levelUpsQueued>1&&$('luTitle'))$('luTitle').textContent='升級・剩 '+g.levelUpsQueued+' 次';
+  }
+  return r;
+ };
+ const visible=show;
+ show=function(id){if(practice343&&id)practiceUI343(null);return visible.apply(this,arguments);};
+ window.addEventListener('blur',()=>clearInput());
+ document.addEventListener('visibilitychange',()=>clearInput());
 })();
 
 const KUNDAO_SKY = {
