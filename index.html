@@ -1016,12 +1016,11 @@ function normalizeSave(raw,strict){const P=[];
   if(C.moves!==undefined)s.codex.moves=FL(C.moves,'codex.moves');}   
  if(raw.camps!==undefined){const C=O(raw.camps,'camps');const sl=Array.isArray(C.slots)?C.slots:[];s.camps={slots:[0,1,2,3,4].map(i=>(typeof sl[i]==='string'&&YAO_KEY_RE.test(sl[i]))?sl[i]:null)};if(C.rank!==undefined)s.camps.rank=N(C.rank,'camps.rank',3);}
 
- if(raw.arch!==undefined){const A=O(raw.arch,'arch');const a={fu:{},hun:{},gua:{},lines:{},pick:{},ou7:{}};const HK=['ding','mi','zhong','huo','ju'];
+ if(raw.arch!==undefined){const A=O(raw.arch,'arch');const a={fu:{},hun:{},gua:{},lines:{},ou7:{}};const HK=['ding','mi','zhong','huo','ju'];
   const F=O(A.fu,'arch.fu');for(const k of Object.keys(F)){if(!WEAPONS[k])continue;const f=O(F[k],'arch.fu.'+k);a.fu[k]={jie:N(f.jie,'arch.fu.'+k+'.jie',3),hun:HK.indexOf(f.hun)>=0?f.hun:null};}
   const H=O(A.hun,'arch.hun');for(const k of HK)if(H[k]!==undefined)a.hun[k]=N(H[k],'arch.hun.'+k);
   const U=O(A.gua,'arch.gua');for(let i=0;i<64;i++)if(U[i]!==undefined)a.gua[i]=N(U[i],'arch.gua.'+i);
   const L=O(A.lines,'arch.lines');for(const k of Object.keys(L))if(WEAPONS[k])a.lines[k]=N(L[k],'arch.lines.'+k,5);
-  const K=O(A.pick,'arch.pick');for(const k of Object.keys(K)){if(!CLASSES[k])continue;const q=O(K[k],'arch.pick.'+k);a.pick[k]={w:(typeof q.w==='string'&&WEAPONS[q.w])?q.w:null,p:(typeof q.p==='string'&&PASSIVES[q.p])?q.p:null};}
   const T7=O(A.ou7,'arch.ou7');for(const k of Object.keys(T7))if(CLASSES[k])a.ou7[k]=N(T7[k],'arch.ou7.'+k);
   s.arch=a;}
  if(raw.gd210!==undefined){const D=O(raw.gd210,'gd210');s.gd210={atk:N(D.atk,'gd210.atk',99)};}   
@@ -8061,7 +8060,11 @@ var ARCH_CN=['零','一','二','三','四','五','六','七'];
 var ARCH_JIE_NAME=['法器','真寶','法寶','靈寶','至寶','先天至寶'];
 var ARCH_HOOK=[{stage(g){if(typeof v300==='function'&&v300())signatureBegin(g);}}];
 
-function archSave(){const a=SAVE.arch=SAVE.arch||{};a.fu=a.fu||{};a.hun=a.hun||{};a.gua=a.gua||{};a.lines=a.lines||{};a.pick=a.pick||{};a.ou7=a.ou7||{};return a;}
+function archSave(){const a=SAVE.arch=SAVE.arch||{};a.fu=a.fu||{};a.hun=a.hun||{};a.gua=a.gua||{};a.lines=a.lines||{};
+
+ if(!Object.prototype.hasOwnProperty.call(a,'pick')||Object.prototype.propertyIsEnumerable.call(a,'pick'))
+  Object.defineProperty(a,'pick',{value:{},writable:true,configurable:true,enumerable:false});
+ a.ou7=a.ou7||{};return a;}
 function archOn(g){return !!(ARCH_V194&&g&&(g.cls!=='oushi'||OU_ARCH_V194));}
 function archG(g){return (g&&g.arch&&archOn(g))?g.arch:null;}
 function archHeadless(){return (typeof HEADLESS!=='undefined'&&HEADLESS)||!!(SAVE.settings&&SAVE.settings.amode);}
@@ -8156,10 +8159,10 @@ function archInit(g,pk){const i=STAGE_ORDER.indexOf(g.stage),S=STAGES[g.stage]||
  g.artifacts={};g.refinedCount=0;g.bodied=false;archSync(g);recalc(g);g.p.hp=g.p.hpMax;}
 (function(){const prev=newRun;newRun=function(cls,stageId){
   if(!ARCH_V194||!CLASSES[cls])return prev(cls,stageId);
-  if(cls==='oushi'){const g0=prev(cls,stageId);if(OU_ARCH_V194&&typeof ouArchInit==='function'){ouArchInit(g0);for(const H of ARCH_HOOK)if(H.stage){try{H.stage(g0,true);}catch(e){}}}return g0;}
+  if(cls==='oushi'){const g0=prev(cls,stageId);archSave().pick={};if(OU_ARCH_V194&&typeof ouArchInit==='function'){ouArchInit(g0);for(const H of ARCH_HOOK)if(H.stage){try{H.stage(g0,true);}catch(e){}}}return g0;}
   const C=CLASSES[cls],pk=archPickOf(cls),w0=C.weapon,p0=C.passive,n0=C.noStartPassive;C.weapon=pk.w;C.passive=pk.p;C.noStartPassive=false;let g;
   try{g=prev(cls,stageId);}finally{C.weapon=w0;C.passive=p0;C.noStartPassive=n0;}
-  archInit(g,pk);for(const H of ARCH_HOOK)if(H.stage){try{H.stage(g,true);}catch(e){}}return g;};})();
+  archSave().pick={};archInit(g,pk);for(const H of ARCH_HOOK)if(H.stage){try{H.stage(g,true);}catch(e){}}return g;};})();
 
 
 (function(){const prev=wType;wType=function(w){const g=(typeof G!=='undefined')?G:null,A=archG(g);if(!A||!w||(w.hand&&!A.ou))return prev(w);
@@ -8521,7 +8524,7 @@ ARCH_HOOK.push({
 function pickOpenW(cls){return Object.keys(WEAPONS).filter(id=>!WEAPONS[id].hand&&archLineOpen(cls,id));}
 function pickOpenP(cls){return Object.keys(PASSIVES).filter(id=>archPasOpen(cls,id));}
 function pickCycle(cls,kind){const P=archSave().pick,cur=archPickOf(cls),L=kind==='w'?pickOpenW(cls):pickOpenP(cls);if(L.length<2)return;const i=L.indexOf(kind==='w'?cur.w:cur.p),nx=L[(i+1)%L.length];
- P[cls]=P[cls]||{};P[cls].w=cur.w;P[cls].p=cur.p;P[cls][kind]=nx;try{store();}catch(e){}
+ P[cls]=P[cls]||{};P[cls].w=cur.w;P[cls].p=cur.p;P[cls][kind]=nx;
  try{toast(kind==='w'?('主法寶：'+WEAPONS[nx].names[0]+'（'+(WEAPONS[nx].elem||'無')+'）'):('本命功法：'+PASSIVES[nx].name+'　'+String(PASSIVES[nx].desc).split('；')[0]),3);}catch(e){}pickRows();}
 function pickRows(){try{if(typeof document==='undefined'||!document.querySelectorAll)return;document.querySelectorAll('#pick .card').forEach(c=>{const cls=c.dataset.cls;let row=c.querySelector('.pk194');
    if(!PICK_V194||!ARCH_V194||cls==='oushi'||!CLASSES[cls]){if(row)row.remove();c.classList.remove('has194');return;}
@@ -10921,7 +10924,7 @@ function pick208W(cls){const C=CLASSES[cls]||{},P=(archSave().pick||{})[cls]||{}
 
 (function(){if(typeof pickCycle!=='function')return;const prev=pickCycle;pickCycle=function(cls,kind){if(!pick208On())return prev(cls,kind);if(kind!=='w')return;
   const P=archSave().pick,cur=archPickOf(cls),L=pickOpenW(cls);if(L.length<2)return;const nx=L[(L.indexOf(cur.w)+1)%L.length],np=pick208P(nx,cls);
-  P[cls]={w:nx,p:np};try{store();}catch(e){}
+  P[cls]={w:nx,p:np};
   try{toast('主法寶：'+WEAPONS[nx].names[0]+'（'+(WEAPONS[nx].elem||'無')+'）　本命功法：'+PASSIVES[np].name,3);}catch(e){}pickRows();};})();
 function pick208Tip(kind){if(!pick208On())return '';if(kind==='w'&&typeof v300==='function'&&v300())return '。職業主法器需由該道途在一世內持器打通七關。其餘五件在廟埕以碎片與功德解鎖。';return kind==='w'?'。別的道途七關全破，或副法寶在金爐升到靈寶，才能換':'。本命功法跟著主法寶走';}
 
@@ -11280,7 +11283,7 @@ var X210_JT_ARM=0.25;
 var X210_NAME={fu:'符火',yao:'藥霧',jian:'劍氣',songjiang:'鈴震',jitong:'神雷'};
 var X210_DESC={fu:'命中燃燒，每第 {n} 下定身',yao:'命中時像藥丸炸開，濺出兩灘小藥霧',jian:'命中時飛出一道劍氣',songjiang:'命中時震開一圈，暈眩並震退',jitong:'命中時落下一道神雷'};
 var X210S={busy:false};
-function x210Owner(wid){try{if(typeof CLASS_ORDER5==='undefined')return null;for(const c of CLASS_ORDER5)if(CLASSES[c]&&CLASSES[c].weapon===wid)return c;}catch(e){}return null;}
+function x210Owner(wid){try{if(typeof CLASS_ORDER5==='undefined')return null;for(const c of CLASS_ORDER5)if(CLASS_WEAPON[c]===wid)return c;}catch(e){}return null;}
 function x210Open(cls){if(!X210_NEED_CLEAR)return true;try{return signatureShared(cls);}catch(e){return false;}}
 
 function x210Kind(g,wid){if(!X_V210||!g||typeof CLASS_ORDER5==='undefined'||CLASS_ORDER5.indexOf(g.cls)<0)return null;const own=x210Owner(wid);if(!own||own===g.cls||!x210Open(own))return null;return g.cls;}
@@ -13975,8 +13978,8 @@ function hj300Homing(g){const p=g.p,tgt=aimEnemy(g,p.x,p.y,HJ300_HOMING_R);if(!t
 
 (function(){const prev=step;step=function(g,dt){prev(g,dt);try{if(hj300On(g)&&g.p&&!g.p.dead&&!g.over)hj300Step(g,dt);}catch(e){}};})();
 function hj300Step(g,dt){const A=g.am300,F=A.fx,T=g.hjT||(g.hjT={}),p=g.p;
- hj300Dots(g,dt);hj300Bolts(g,dt);hj300Zones(g,dt);hj300Decoy(g,dt);
  if(g.trial&&g.trial.qk)return;
+ hj300Dots(g,dt);hj300Bolts(g,dt);hj300Zones(g,dt);hj300Decoy(g,dt);
  const every=function(k,sec){T[k]=(T[k]||0)+dt;if(T[k]>=sec){T[k]-=sec;return true;}return false;};
  if(F.heal&&every('heal',HJ300_HEAL_EVERY)&&p.hp<p.hpMax){heal(g,p.hpMax*F.heal.v);hj300Fx(g,'fx_skill_heal',p.x,p.y-30,46,0.5,{a:0.85});}
  if(F.shield&&every('shield',F.shield.v)&&(p.shields||0)<shieldCap(g)){p.shields=(p.shields||0)+1;try{g.fx.push({kind:'shield',x:p.x,y:p.y,t:0.3});}catch(_){}}
@@ -14049,14 +14052,20 @@ function pouch300Show(g){return hj300On(g)&&!g.am300.sum;}
 function hj300Queue(g,queue){const p=g.p;
  if(pouch300Show(g)){const im=optSpr('ally_amulet_pouch'),P=pouch300Pos(g),J=g.v3job,fl=(J&&J.flash>0)?J.flash/0.3:0,bob=Math.sin((g.t||0)*5)*2;
   if(im)queue.push({y:p.y+(P.front?0.5:-0.5),draw:function(){if(fl>0){const pr=optSpr('fx_pulse_yang');if(pr)drawSpr(pr,P.x,P.y+bob,POUCH300_W*(1.6+0.5*fl),false,0.7*fl);}drawSpr(im,P.x,P.y+bob,POUCH300_W*(1+0.25*fl),false,0.98);}});}
- const D=g.hjD;if(D){const im=spr(heroIdFor(g.cls,g.gender||heroGender(g.cls))),a=Math.min(1,D.t/0.4,(HJ300_DECOY_T-D.t)/0.25)*0.6,w=heroBaseW(g);
-  queue.push({y:D.y,draw:function(){const mist=optSpr('fx_smoke_gray');if(mist)drawSpr(mist,D.x,D.y-8,w*1.5,false,0.5*a/0.6);if(im)artFoot(im,D.x,D.y,w,!!D.fl,a);}});}
- const S=g.hjS;if(S&&g.am300.mid&&g.am300.mid.k==='shadow'){const gh=ghostSprite(heroIdFor(g.cls,g.gender||heroGender(g.cls)),'#B23A2A'),w=heroBaseW(g)*0.9;
-  if(gh)queue.push({y:S.y-0.2,draw:function(){ctx.save();ctx.globalAlpha=0.62*ALPHA_MUL*FADE_MUL;const h=w*gh.height/gh.width;ctx.translate(S.x,S.y);if(p.fx<0)ctx.scale(-1,1);ctx.drawImage(gh,-w*0.5,-h*0.95,w,h);ctx.restore();}});}
+ if(g.trial&&g.trial.qk)return;
+
+ const D=g.hjD,S=g.am300.mid&&g.am300.mid.k==='shadow'&&g.hjS;
+ if(D||S){
+  const im=spr(heroIdFor(g.cls,g.gender||heroGender(g.cls))),w=34;
+  if(D&&im){const mist=optSpr('fx_smoke_gray'),a=Math.min(1,D.t/0.4,(HJ300_DECOY_T-D.t)/0.25);
+   queue.push({y:D.y,draw:function(){if(mist)drawSpr(mist,D.x,D.y-8,w*1.4,false,0.5*a);artFoot(im,D.x,D.y,w,!!D.fl,0.78*a);}});}
+  if(S&&im){const ink=silOf(im,'#C4432F');
+   queue.push({y:S.y-0.2,draw:function(){if(ink)artFoot(ink,S.x,S.y+1,w*1.08,p.fx<0,S.ph===1?0.95:0.72);artFoot(im,S.x,S.y,w,p.fx<0,0.94);}});}
+ }
  const L=g.hjB;if(L&&L.length){const im=optSpr('fx_spirit_blue_streak');if(im)for(const q of L)queue.push({y:q.y+20,draw:function(){ctx.save();ctx.translate(q.x,q.y);ctx.rotate(Math.atan2(q.vy,q.vx));drawSpr(im,0,0,34,false,0.95);ctx.restore();}});}}
 
 (function(){const prev=drawExtZones;drawExtZones=function(g){const r=prev.apply(this,arguments);try{if(hj300On(g)&&g.hjZ&&g.hjZ.length)hj300DrawGround(g);}catch(e){}return r;};})();
-function hj300DrawGround(g){for(const z of g.hjZ){if(typeof ART_VISIBLE==='function'&&!ART_VISIBLE(z.x,z.y,z.r+40))continue;const a=Math.min(1,z.t/0.5,(z.t0-z.t)/0.2),ring=optSpr('fx_ghostfire_orbit'),fl=optSpr('fx_zone_fire_yin');
+function hj300DrawGround(g){if(g.trial&&g.trial.qk)return;for(const z of g.hjZ){if(typeof ART_VISIBLE==='function'&&!ART_VISIBLE(z.x,z.y,z.r+40))continue;const a=Math.min(1,z.t/0.5,(z.t0-z.t)/0.2),ring=optSpr('fx_ghostfire_orbit'),fl=optSpr('fx_zone_fire_yin');
   if(ring)drawSpr(ring,z.x,z.y,z.r*2.2,false,0.75*a);if(fl)for(let i=0;i<3;i++){const an=i*2.094+(g.t||0)*0.6;drawSpr(fl,z.x+Math.cos(an)*z.r*0.42,z.y+Math.sin(an)*z.r*0.3-6,z.r*0.8,false,(0.7+0.2*Math.sin((g.t||0)*7+i))*a);}}}
 
 (function(){if(typeof mark202!=='function')return;const prev=mark202;mark202=function(g,e,k,top){k=prev.apply(this,arguments);if(!v300()||!e)return k;
@@ -17745,7 +17754,7 @@ function pk325Can(cls,kind){try{if(kind==='p'&&typeof pick208On==='function'&&pi
 
 function pk325Info(cls,kind,name,prog){const C=CLASSES[cls]||{};const pk=pk325Pick(cls);
  if(kind&&pk){const can=pk325Can(cls,kind);const tip=can?'':String(((typeof pick208Tip==='function')&&pick208Tip(kind))||(kind==='w'?'。別的線到過真寶之後可以換':'。這個道途打過一次之後可以換')).replace(/^。/,'');
-  if(kind==='w'){const W=WEAPONS[pk.w];return {title:'主法寶：'+W.names[0]+'（'+(W.elem||'無')+'）',prog:'',desc:String(W.desc||'').replace(/（[^）]*起手）/,''),note:tip,can:can,swap:'換下一件'};}
+  if(kind==='w'){const W=WEAPONS[pk.w];return {title:'主法寶：'+W.names[0]+'（'+(W.elem||'無')+'）',prog:'',desc:String(W.desc||'').replace(/（[^）]*起手）/,''),note:(typeof x210Text==='function'&&x210Text({cls:cls},pk.w))||tip,can:can,swap:'換下一件'};}
   const P=PASSIVES[pk.p];return {title:'本命功法：'+P.name,prog:'',desc:String(P.desc||''),note:tip,can:can,swap:'換下一門'};}
  const L=(typeof CLASS_LORE!=='undefined'&&CLASS_LORE[cls])||{};
  return {title:name||C.name||'',prog:prog||'',desc:(typeof classPlay==='function')?classPlay(cls):'',note:pk?(WEAPONS[pk.w].names[0]+'（'+(WEAPONS[pk.w].elem||'無')+'）・'+PASSIVES[pk.p].name):String(L.t0||''),can:false,swap:''};}
@@ -17814,7 +17823,8 @@ function pk325Select(cls,kind){PK325.sel=cls;PK325.kind=kind||null;pk325Paint();
 
 function pk325Reveal(cls){try{const U=PK325.ui,X=U&&U.cols[cls];if(!X)return;const t=U.tabs,a=X.col.getBoundingClientRect(),b=t.getBoundingClientRect();if(a.right>b.right+1)t.scrollLeft=pk327Clamp(t,t.scrollLeft+(a.right-b.right));else if(a.left<b.left-1)t.scrollLeft=pk327Clamp(t,t.scrollLeft-(b.left-a.left));pk325Nav();}catch(e){}}
 
-function pk325Swap(cls,kind){const c=pk325Card(cls);const b=c&&c.querySelectorAll('.pk194 button')[kind==='w'?0:1];if(!b)return;try{b.click();}catch(e){}PK325.sel=cls;PK325.kind=kind;pk325Sync();}
+function pk325Swap(cls,kind){const c=pk325Card(cls);const b=c&&c.querySelectorAll('.pk194 button')[kind==='w'?0:1];if(!b)return;try{b.click();}catch(e){}PK325.sel=cls;PK325.kind=kind;pk325Sync();
+ if(PK325.ui&&PK325.ui.info.scrollIntoView)PK325.ui.info.scrollIntoView({block:'nearest'});}
 
 function pk325Go(cls){const c=pk325Card(cls);if(!c)return;PK325.last=cls;if(typeof c.onclick==='function')c.onclick();else c.click();}
 
@@ -17827,7 +17837,9 @@ function pk325Nav(){const U=PK325.ui;if(!U)return;const t=U.tabs,v=pk327Clamp(t,
 
 (function(){if(typeof refreshPick!=='function')return;const prev=refreshPick;refreshPick=function(){const r=prev.apply(this,arguments);try{pk325Sync();}catch(e){try{console.error(e);}catch(_){}}return r;};})();
 (function(){if(typeof show!=='function')return;const prev=show;show=function(id){let was=false;try{was=id==='pick'&&document.getElementById('pick').classList.contains('on');}catch(e){}const r=prev.apply(this,arguments);
-  if(id==='pick'){try{if(pick325On()&&PK325.ui){if(!was){const l=pk325Last(),ks=Object.keys(PK325.ui.cols);PK325.sel=(!PK327_FIRST&&l&&PK325.ui.cols[l])?l:(ks[0]||null);PK325.kind=null;pk325Paint();}pk325Fit();if(!was){PK325.ui.tabs.scrollLeft=0;if(!PK327_FIRST)pk325Reveal(PK325.sel);else pk325Nav();   const f=PK325.ui.root.parentNode;if(f)f.scrollTop=0;}}}catch(e){try{console.error(e);}catch(_){}}}
+  if(id==='pick'){try{
+   if(!was&&Object.keys(archSave().pick).length){archSave().pick={};pickRows();pk325Sync();}
+   if(pick325On()&&PK325.ui){if(!was){const l=pk325Last(),ks=Object.keys(PK325.ui.cols);PK325.sel=(!PK327_FIRST&&l&&PK325.ui.cols[l])?l:(ks[0]||null);PK325.kind=null;pk325Paint();}pk325Fit();if(!was){PK325.ui.tabs.scrollLeft=0;if(!PK327_FIRST)pk325Reveal(PK325.sel);else pk325Nav();   const f=PK325.ui.root.parentNode;if(f)f.scrollTop=0;}}}catch(e){try{console.error(e);}catch(_){}}}
   return r;};})();
 
 
