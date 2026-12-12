@@ -2062,7 +2062,7 @@ function endRunCore(g){MODE='dead';const L=g.ledger;const t=Math.floor(g.t);cons
  $('deathTitle').textContent=win?((g.rush?((g.rush.title||'連戰')+'圓滿'):bossEndText(g))+'：通關結算'):'冥府結算';
  const rows=[['存活時間',Math.floor(t/60)+' 分 '+(t%60)+' 秒'],['最高境界','第 '+L.maxLevel+' 級・'+realmName(g)+'（突破 '+g.realm+' 次）'],['擊殺',L.kills],['收妖',L.captures+'（失敗 '+L.captureFails+'）'],['妖王',L.kingsKilled+' 擊殺 / '+L.kingsCaught+' 收伏'],['殺鬼',L.ghostKills],['考驗',L.trialsPassed+' 過 / '+L.trialsFailed+' 敗'],['承受傷害',Math.round(L.damageTaken)],['降駕',L.godUsed+' 次'],['祈天',(L.prayers||0)+' 次']];if(g.resumes>0)rows.push(['續行',g.resumes+' 次']);if(L.tianren>0)rows.push(['天人合一',L.tianren+' 次']);{const pr=(typeof pactEndRow==='function')?pactEndRow(g):null;if(pr)rows.push(pr);}      
  let h=(win?'<p>你一路繞行的那座巨物，正是「'+(STAGES[g.stage]||STAGES.yingge).landmark+'」。香火 +50，'+dxG(2)+'。</p>':'<p>牛頭馬面押你到冥府，判官翻開功過格：'+(g.killedBy?'死於'+g.killedBy:'')+'。</p>')+'<table class="t">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
- h+=(g.innateJustRevealed?'<p>命格顯現：'+INNATE[SAVE.innate].name+((typeof v300==='function'&&v300())?'':'　'+INNATE[SAVE.innate].eff)+'</p>':'')   +'<p>'+dxG(pts)+(shortQuit343(g)?'（首關未滿一分鐘放棄，不發結算獎勵）':pts===0?'（活過 2 分鐘或升到第 5 級才有）':'')+'，現有 '+dxNow()+' '+dxUnit()+'。'+(dream?'<br>'+dream:'')+(!win&&hasNode('canhun')&&g.killedElem?'<br>回魂：下一局對'+g.killedElem+'屬性多一成抗性。':'')+'</p>';
+ h+=(g.innateJustRevealed?'<p>命格顯現：'+INNATE[SAVE.innate].name+((typeof v300==='function'&&v300())?'':'　'+INNATE[SAVE.innate].eff)+'</p>':'')   +'<p>'+dxG(pts)+(shortQuit343(g)?'（首關未滿一分鐘放棄，沒有等級功德）':pts===0?'（活過 2 分鐘或升到第 5 級才有）':'')+'，現有 '+dxNow()+' '+dxUnit()+'。'+(dream?'<br>'+dream:'')+(!win&&hasNode('canhun')&&g.killedElem?'<br>回魂：下一局對'+g.killedElem+'屬性多一成抗性。':'')+'</p>';
  h+=dxText213()?('<p class="small">'+gdShow(SAVE.cur.gongde)+'　香火 '+SAVE.cur.xianghuo+'</p>'):('<p class="small">香火 '+SAVE.cur.xianghuo+'　'+gdShow(SAVE.cur.gongde)+'</p>');   
  h+='<p class="small">本局籤號 '+g.seed+'</p>';   window.KUNDAO_LASTLOG=g.log;if(devHash('#verify')||SAVE.settings.amode){try{console.log('KUNDAO run log',JSON.stringify(g.log));}catch(e){}}
  $('deathBody').innerHTML=h;show('death');}
@@ -19031,7 +19031,7 @@ function jl334HTML(){if(!jl334On())return '';const L=jl334Lu(),N=jl334LuNeed(),b
  h+='<p class="small"><b>副法器升階</b>：要那一條線的碎片，不夠的用晶石補。</p>';
  for(const id of FRAG300_LINES){const W=WEAPONS[id];if(!W)continue;const j=fuRec(id).jie|0,X=jl334Next(id);
   let tag,desc;if(!X){tag='已滿';desc='已經是'+JL334_JIE[j];}
-  else{tag='碎片 '+X.frag+'・功德 '+X.gd;if(busy)desc='這一世還沒結束，結束後才能辦';else if(X.to>L)desc='現在'+JL334_JIE[j]+'；金爐要先升到 '+X.to+' 階';else desc='現在'+JL334_JIE[j]+'。升階失敗仍耗碎片與晶石，功德全退。持有碎片 '+jl334Frag(id)+' 塊';}
+  else{tag='碎片 '+X.frag+'・功德 '+X.gd;if(busy)desc='這一世還沒結束，結束後才能辦';else if(X.to>L)desc='現在'+JL334_JIE[j]+'；金爐要先升到 '+X.to+' 階';else desc='現在'+JL334_JIE[j]+'。升階失敗也會用掉碎片與晶石，功德全退。持有碎片 '+jl334Frag(id)+' 塊';}
   h+='<button type="button" class="opt" data-jl334="up:'+id+'"'+(jl334UpCan(id)?'':' disabled')+'><b>'+ic('item_shard_'+id)+W.names[0]+(X?' 升到'+JL334_JIE[X.to]:'')+'<span class="tag">'+tag+'</span></b><small>'+desc+'</small></button>';}
  return h;}
 (function(){try{if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{const t=e&&e.target&&e.target.closest?e.target.closest('[data-jl334]'):null;if(!t||t.disabled)return;
@@ -20377,7 +20377,7 @@ function practiceUI343(g){
 }
 (function(){
  const guide=guideBanner;
- guideBanner=function(g,tr,kind){return tr.guide?'練習・'+kind+'｜關卡時間照走，練習不計劫厄':guide(g,tr,kind);};
+ guideBanner=function(g,tr,kind){return tr.guide?'練習・'+kind+'・關卡時間照走，練習不計劫厄':guide(g,tr,kind);};
  const opt=cap3Options;
  cap3Options=function(g,e){
   const L=opt.apply(this,arguments);if(!v300())return L;
@@ -20401,11 +20401,12 @@ function practiceUI343(g){
  if(HEADLESS||typeof document==='undefined')return;
  const st=document.createElement('style');
  st.textContent=`
- #pick .pk325-col .gsel{gap:4px;margin:3px 0}
- #pick .pk325-col .gsel button{min-height:44px;min-width:44px;padding:1px 3px}
- #pick .pk325-eq{gap:4px}
- #pick .pk325-eq button.opt{width:44px;height:44px}
- @media(max-width:365px){#pick .pk325-col .gsel,#pick .pk325-eq{gap:2px}#pick .pk325-col .gsel button{min-width:38px}#pick .pk325-eq button.opt{width:38px}}
+ #pick .pk325-col .gsel,#pick .pk325-eq{width:100%;max-width:92px;gap:4px;box-sizing:border-box}
+ #pick .pk325-col .gsel{margin:3px 0}
+ #pick .pk325-col .gsel button,#pick .pk325-eq button.opt{flex:1 1 0;min-width:0;width:auto;height:44px;min-height:44px;box-sizing:border-box}
+ #pick .pk325-col .gsel button{padding:1px 0}
+ #pick .pk325-eq button img,#pick .pk325-eq button i{max-width:100%}
+ @media(max-width:365px){#pick .pk325-col .gsel,#pick .pk325-eq{gap:2px}#pick .pk325-col .gsel button{font-size:11px}}
  #pick .fu{padding-bottom:max(12px,env(safe-area-inset-bottom))}
  #practice343{position:fixed;z-index:45;bottom:calc(23% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);min-height:44px;max-width:48vw;white-space:pre-line;line-height:1.35;touch-action:manipulation;margin:0;padding:4px 9px;font-size:13px;background:#fff0c9;color:#482e20;border:2px solid #7b4933;border-radius:12px}
  #title.resume343 #btnXhGo{display:none!important}
@@ -20433,7 +20434,7 @@ function practiceUI343(g){
    const busy=soulBusy(g)||!!g.jj332,ok=!busy&&soulSave(g);
    const so=soulPeek(),p=$('pauseStatus');
    if(p)p.insertAdjacentHTML('afterbegin','<p id="save343">'+(busy?'考驗或選擇中，':ok?'':'這次未寫入，')+'已存至 '+STAGES[g.stage].name+' '+mm343(so&&so.t)+'</p>');
-  }else if(g&&!g.tut&&!g.dream201&&$('pauseStatus'))$('pauseStatus').insertAdjacentHTML('afterbegin','<p class="swarn">尚未建立這一關的存檔，請先別關閉。</p>');
+  }else if(g&&!g.tut&&!g.dream201&&$('pauseStatus'))$('pauseStatus').insertAdjacentHTML('afterbegin','<p class="swarn">尚未建立這一關的存檔，請先別離開。</p>');
   return r;
  };
  const settle=renderSettle;
